@@ -42,7 +42,6 @@ import logoSvg from '../assets/carpintelab.svg?url';
       <a href="#producto">Producto</a>
       <a href="#beneficios">Beneficios</a>
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#escritorio">Escritorio</a>
       <a href="#contacto">Contacto</a>
       <a
         class="btn btn-primary"
@@ -63,7 +62,16 @@ import logoSvg from '../assets/carpintelab.svg?url';
     z-index: 100;
     background: color-mix(in srgb, var(--color-bg) 88%, transparent);
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--color-line);
+    transition:
+      box-shadow 0.2s var(--ease),
+      background 0.2s var(--ease);
+  }
+
+  .header.is-scrolled {
+    box-shadow: var(--shadow-sm);
+    background: color-mix(in srgb, var(--color-bg) 96%, transparent);
   }
 
   .header__row {
@@ -85,6 +93,18 @@ import logoSvg from '../assets/carpintelab.svg?url';
     margin-right: auto;
   }
 
+  .header__brand img {
+    display: block;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .header__brand:hover img {
+    transform: rotate(-4deg);
+  }
+
   .header__mark {
     color: var(--color-accent);
     display: inline-flex;
@@ -101,10 +121,28 @@ import logoSvg from '../assets/carpintelab.svg?url';
     font-weight: 500;
     color: var(--color-ink-soft);
     transition: color 0.2s var(--ease);
+    position: relative;
   }
 
   .header__nav a:hover {
     color: var(--color-ink);
+  }
+
+  .header__nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .header__nav a:hover::after {
+    transform: scaleX(1);
   }
 
   .header__burger {
@@ -117,6 +155,7 @@ import logoSvg from '../assets/carpintelab.svg?url';
     background: none;
     border: none;
     padding: 0;
+    cursor: pointer;
   }
 
   .header__burger span {
@@ -150,7 +189,7 @@ import logoSvg from '../assets/carpintelab.svg?url';
   }
 
   .mobile-menu.is-open {
-    max-height: 400px;
+    max-height: 460px;
   }
 
   .mobile-menu nav {
@@ -190,6 +229,7 @@ import logoSvg from '../assets/carpintelab.svg?url';
 <script>
   const burger = document.getElementById("burger");
   const menu = document.getElementById("mobile-menu");
+  const header = document.getElementById("site-header");
 
   burger?.addEventListener("click", () => {
     const isOpen = menu?.classList.toggle("is-open");
@@ -202,4 +242,13 @@ import logoSvg from '../assets/carpintelab.svg?url';
       burger?.setAttribute("aria-expanded", "false");
     });
   });
+
+  // Sombra del header cuando hay scroll
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 </script>

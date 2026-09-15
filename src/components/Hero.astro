@@ -2,7 +2,7 @@
 import { SITE, waLink } from "../config";
 ---
 
-<section class="hero section" id="top">
+<section class="hero section section--first" id="top">
   <div class="container hero__row">
     <div class="hero__copy" data-reveal>
       <span class="eyebrow">Software para carpinterías de aluminio</span>
@@ -57,18 +57,61 @@ import { SITE, waLink } from "../config";
           aria-label="Animación de una ventana corrediza de aluminio midiéndose y presupuestándose"
         >
           <defs>
+            <!-- Perfil de aluminio: claro arriba, sombra al medio, rebote
+                 de luz abajo. Transición suave, sin banda dura. -->
             <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f4f6f7"></stop>
-              <stop offset="45%" stop-color="#c7cfd4"></stop>
-              <stop offset="55%" stop-color="#aab4ba"></stop>
-              <stop offset="100%" stop-color="#e9edf0"></stop>
+              <stop offset="0%" stop-color="#fbfcfd"></stop>
+              <stop offset="34%" stop-color="#d6dde1"></stop>
+              <stop offset="58%" stop-color="#b3bdc3"></stop>
+              <stop offset="82%" stop-color="#cfd7db"></stop>
+              <stop offset="100%" stop-color="#eef1f3"></stop>
             </linearGradient>
+
+            <!-- Vidrio: OPACO a propósito. Antes tenía stop-opacity 0.9/0.55
+                 y al deslizarse una hoja sobre la otra los dos alfas se
+                 multiplicaban, oscureciendo la franja superpuesta durante
+                 todo el recorrido. Sin alfa, superponerse no altera el color. -->
             <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#dcedf6" stop-opacity="0.9"></stop>
-              <stop offset="100%" stop-color="#b9d7e6" stop-opacity="0.55"
-              ></stop>
+              <stop offset="0%" stop-color="#e8eff4"></stop>
+              <stop offset="52%" stop-color="#d7e3ea"></stop>
+              <stop offset="100%" stop-color="#c3d4de"></stop>
             </linearGradient>
+
+            <!-- Hueco / jamba: lo que queda a la vista cuando la hoja se
+                 corre. Sin esto se veía el fondo de la página a través del
+                 marco y la ventana abierta parecía un agujero. -->
+            <linearGradient id="reveal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c2cacf"></stop>
+              <stop offset="100%" stop-color="#dfe4e7"></stop>
+            </linearGradient>
+
+            <!-- Sombra de la hoja móvil sobre la fija: da lectura de
+                 profundidad sin recurrir a transparencias. -->
+            <filter
+              id="sash-depth"
+              x="-25%"
+              y="-25%"
+              width="150%"
+              height="150%"
+            >
+              <feDropShadow
+                dx="-5"
+                dy="2"
+                stdDeviation="5"
+                flood-color="#14181b"
+                flood-opacity="0.15"></feDropShadow>
+            </filter>
           </defs>
+
+          <!-- hueco interior (jamba): queda detrás de las dos hojas y se
+               revela cuando la móvil se corre. Coincide con el interior
+               del marco: x 56-460, y 60-348. -->
+          <rect
+            x="56"
+            y="60"
+            width="404"
+            height="288"
+            fill="url(#reveal)"></rect>
 
           <!-- marco exterior -->
           <rect
@@ -107,7 +150,7 @@ import { SITE, waLink } from "../config";
                (translateX negativo, ver OPEN_OFFSET en el script). Con ese
                offset queda montada exactamente sobre la hoja fija (66–248)
                y libera el hueco del lado derecho del marco. -->
-          <g id="sash-mobile">
+          <g id="sash-mobile" filter="url(#sash-depth)">
             <rect
               x="270"
               y="70"
@@ -222,6 +265,24 @@ import { SITE, waLink } from "../config";
     z-index: 0;
   }
 
+  /* Fade-out sutil del fondo hacia la base, para que la transición
+     a la siguiente sección no se sienta abrupta. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 80px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-bg)
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
   .hero__row {
     position: relative;
     z-index: 1;
@@ -259,10 +320,22 @@ import { SITE, waLink } from "../config";
     font-size: 12px;
     letter-spacing: 0.03em;
     color: var(--color-ink-soft);
-    background: var(--color-surface);
+    background: var(--color-bg-alt);
     border: 1px solid var(--color-line);
-    padding: 6px 12px;
-    border-radius: 100px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero__tags li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    flex-shrink: 0;
   }
 
   .hero__art {

@@ -2,121 +2,281 @@
 import PDFmockup from "./PDFmockup.astro";
 ---
 
-<section class="mockups section">
+<section class="mockups section section--divided">
   <div class="container">
     <div class="mockups__grid">
-      <div class="section-head">
-        <span class="eyebrow">La app en la práctica</span>
-        <h2 class="h2">Cada presupuesto, ordenado y a un clic</h2>
-        <p class="lede about__lede">
-          Una vez hecho el presupuesto puedes generar un presupuesto en pdf
-          proligo, profecional y con el desglose de todo lo presupuestado, el
-          cual puedes enviar al cliente
-        </p>
+      <div class="mockups__copy">
+        <div class="section-head">
+          <span class="eyebrow">La app en la práctica</span>
+          <h2 class="h2">Cada presupuesto, ordenado y a un clic</h2>
+          <p class="lede mockups__lede">
+            Una vez hecho el cálculo, generás un PDF prolijo y profesional
+            con el desglose de todos los materiales y costos, listo para
+            enviar al cliente por WhatsApp o email.
+          </p>
+        </div>
+
+        <ul class="mockups__points">
+          <li>
+            <span class="mockups__check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10l4 4 8-8" />
+              </svg>
+            </span>
+            <span>
+              <strong>Desglose completo.</strong> Perfiles, vidrio, accesorios
+              y mano de obra, ítem por ítem.
+            </span>
+          </li>
+          <li>
+            <span class="mockups__check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10l4 4 8-8" />
+              </svg>
+            </span>
+            <span>
+              <strong>Tu marca arriba.</strong> Logo, colores y datos de tu
+              empresa, siempre visibles para el cliente.
+            </span>
+          </li>
+          <li>
+            <span class="mockups__check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10l4 4 8-8" />
+              </svg>
+            </span>
+            <span>
+              <strong>Listo para enviar.</strong> Un archivo prolijo, sin
+              retocar a mano ni armar en Word.
+            </span>
+          </li>
+        </ul>
       </div>
-      <div>
-        <PDFmockup />
+
+      <div class="mockups__art">
+        <div class="mockups__pdf-frame">
+          <PDFmockup />
+
+          <div class="mockups__badges">
+            <span class="mockups-badge mockups-badge--tl">
+              <span class="mockups-badge__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21V8l9-5 9 5v13"/>
+                  <path d="M9 21v-6h6v6"/>
+                </svg>
+              </span>
+              Tus datos de empresa
+            </span>
+
+            <span class="mockups-badge mockups-badge--tr">
+              <span class="mockups-badge__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3 8-8"/>
+                  <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                </svg>
+              </span>
+              Desglose ítem por ítem
+            </span>
+
+            <span class="mockups-badge mockups-badge--bl">
+              <span class="mockups-badge__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <path d="M14 2v6h6"/>
+                </svg>
+              </span>
+              Formato A4 listo para imprimir
+            </span>
+
+            <span class="mockups-badge mockups-badge--br">
+              <span class="mockups-badge__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.36 2 11.74c0 2.06.62 3.97 1.69 5.56L2 22l4.86-1.62A10.1 10.1 0 0012 21.5c5.52 0 10-4.36 10-9.76S17.52 2 12 2zm5.2 13.9c-.22.62-1.28 1.2-1.77 1.24-.45.05-1.02.07-1.65-.1-.38-.11-.87-.28-1.5-.55-2.64-1.14-4.36-3.79-4.5-3.97-.13-.18-1.08-1.43-1.08-2.73 0-1.3.68-1.94.93-2.2.24-.27.53-.33.7-.33h.5c.16 0 .38-.02.58.45.22.53.75 1.82.81 1.95.07.13.11.29.02.47-.09.18-.14.29-.27.44-.13.16-.28.35-.4.47-.13.13-.27.27-.12.53.16.27.7 1.17 1.51 1.9 1.04.94 1.92 1.24 2.19 1.38.27.13.42.11.58-.07.16-.18.68-.8.86-1.07.18-.27.36-.22.6-.13.24.09 1.53.73 1.79.86.27.13.44.2.51.31.07.13.07.71-.15 1.32z"/>
+                </svg>
+              </span>
+              Envío directo por WhatsApp
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .about__lede {
-    margin-top: 20px;
-  }
+  /* Estilos del layout scoped (no críticos para posicionamiento absoluto) */
   .mockups__grid {
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
-    gap: 28px;
+    gap: clamp(32px, 5vw, 56px);
+    align-items: start;
+  }
+
+  .mockups__lede {
+    margin-top: 18px;
+  }
+
+  .mockups__points {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 26px;
+  }
+
+  .mockups__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--color-ink-soft);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .mockups__check {
+    flex-shrink: 0;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
+    margin-top: 1px;
   }
 
-  .pdf-preview__tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-ink-faint);
-    margin-bottom: 12px;
+  .mockups__points strong {
+    color: var(--color-ink);
+    font-weight: 600;
   }
 
-  .pdf-page {
+  .mockups__art {
+    width: 100%;
+    padding-block: 24px;
+  }
+</style>
+
+<style is:global>
+  /* === Estilos GLOBALES de los badges flotantes ===
+     Usamos is:global para evitar problemas con el CSS scoping de Astro.
+     Renombramos las clases a .mockups-badge para evitar colisiones. */
+
+  .mockups__pdf-frame {
+    position: relative;
+    width: 100%;
+  }
+
+  .mockups-badge {
+    position: absolute;
+    z-index: 5;
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill);
+    padding: 8px 14px 8px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     box-shadow: var(--shadow-md);
-    padding: 26px 24px;
-    position: relative;
-  }
-
-  .pdf-page::after {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1px dashed var(--color-line);
-    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-ink);
+    white-space: nowrap;
+    /* Son anotaciones sobre el PDF: no deben interceptar el mouse ni
+       cortar la selección de texto del documento que están señalando. */
     pointer-events: none;
   }
 
-  .pdf-page__head {
+  .mockups-badge__icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding-bottom: 16px;
-    margin-bottom: 16px;
-    border-bottom: 2px solid var(--color-ink);
+    align-items: center;
+    justify-content: center;
   }
 
-  .pdf-page__brand {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 15px;
+  /* El badge TR (desglose) en accent sólido */
+  .mockups-badge--tr {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .mockups-badge--tr .mockups-badge__icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
   }
 
-  .pdf-page__num {
-    font-size: 11px;
-    color: var(--color-ink-faint);
+  /* WhatsApp con tinte verde */
+  .mockups-badge--br .mockups-badge__icon {
+    background: color-mix(in srgb, var(--color-whatsapp) 18%, var(--color-surface));
+    color: var(--color-whatsapp-ink);
   }
 
-  .pdf-page__client {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 18px;
+  /* Posiciones absolutas relativas al .mockups__pdf-frame.
+     Antes los cuatro colgaban con offsets negativos fijos (-8/-12px)
+     y --bl/--br compartían bottom:12%, así que en anchos intermedios
+     se cruzaban en el medio y se cortaban contra el borde (body tiene
+     overflow-x:hidden). Ahora: offsets en % hacia ADENTRO del marco y
+     alturas escalonadas, uno por cuadrante, sin dos a la misma altura. */
+  .mockups-badge--tl {
+    top: 3%;
+    left: -4%;
   }
 
-  .pdf-page__lines {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-bottom: 16px;
-    border-bottom: 1px dashed var(--color-line);
-    margin-bottom: 16px;
+  .mockups-badge--tr {
+    top: 26%;
+    right: -4%;
   }
 
-  .pdf-page__line {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--color-ink-soft);
+  .mockups-badge--bl {
+    bottom: 24%;
+    left: -4%;
   }
 
-  .pdf-page__total {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+  .mockups-badge--br {
+    bottom: 5%;
+    right: -4%;
   }
 
-  .pdf-page__total strong {
-    font-size: 20px;
-    font-weight: 500;
+  /* Por debajo de 1024px el marco se angosta más rápido que el texto
+     de los badges, así que dejan de flotar y pasan a ser una fila de
+     chips debajo del PDF. Resuelve de raíz el recorte y el solape, y
+     de paso el PDF queda despejado justo donde la pantalla es chica. */
+  @media (max-width: 1024px) {
+    .mockups__pdf-frame {
+      display: flex;
+      flex-direction: column;
+      /* align-items por defecto (stretch): el PDF debe seguir ocupando
+         todo el ancho. Centrar acá lo encogía al ancho de su contenido. */
+      gap: 18px;
+    }
+
+    .mockups__badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .mockups-badge {
+      position: static;
+      box-shadow: var(--shadow-sm);
+      white-space: normal;
+    }
   }
 
-  @media (max-width: 860px) {
-    .mockups__grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 560px) {
+    .mockups-badge {
+      font-size: 11px;
+      padding: 6px 10px 6px 6px;
+      gap: 8px;
+    }
+    .mockups-badge__icon {
+      width: 22px;
+      height: 22px;
     }
   }
 </style>

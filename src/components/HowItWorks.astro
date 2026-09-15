@@ -3,17 +3,17 @@ const steps = [
   {
     n: "01",
     title: "Cargás la abertura",
-    text: "Elegís el tipo —corrediza, batiente, paño fijo o puerta— y cargás ancho, alto, línea de perfil y vidrio.",
+    text: "Elegís el tipo —corrediza, batiente, paño fijo o puerta— y la serie de la abertura, cargás ancho, alto, vidrio, color y las demás propiedades de la abertura.",
   },
   {
     n: "02",
     title: "La app calcula",
-    text: "Perfiles, vidrio, accesorios y costos, usando los precios que vos mismo cargaste en el sistema.",
+    text: "Peso de los perfiles, costo del vidrio, accesorios y demás, usando los precios que vos mismo cargaste en el sistema.",
   },
   {
     n: "03",
     title: "Generás el PDF",
-    text: "El presupuesto queda listo como documento, para enviarlo por WhatsApp o email sin retocar nada.",
+    text: "El presupuesto queda listo como documento pdf, para enviarlo por WhatsApp o email sin retocar nada.",
   },
 ];
 
@@ -28,11 +28,11 @@ const webmUrl = `${videoBase}/f_webm,q_auto/${CLOUDINARY_VIDEO_ID}.webm`;
 const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
 ---
 
-<section class="how section" id="como-funciona">
+<section class="how section section--divided section--alt" id="como-funciona">
   <div class="container how__row">
     <div class="section-head">
       <span class="eyebrow">Cómo funciona</span>
-      <h2 class="h2">De la medida al presupuesto, en tres pasos</h2>
+      <h2 class="h2">De la medida al presupuesto, en treinta segundos</h2>
 
       <ul class="how__points">
         {steps.map((s) => (
@@ -51,6 +51,7 @@ const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
         preload="metadata"
         playsinline
         poster={posterUrl}
+        aria-label="Video demostrativo: cómo presupuestar una abertura con Carpintelab"
       >
         <source src={webmUrl} type="video/webm" />
         <source src={mp4Url} type="video/mp4" />
@@ -84,6 +85,7 @@ const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
   .how__points p {
     color: var(--color-ink-soft);
     font-size: 15px;
+    line-height: 1.5;
   }
 
   .how__points strong {

@@ -1,10 +1,9 @@
 ---
 import { SITE } from "../config";
-import AppMockup from "./AppMockup.astro";
 import NuevaAbertura from "./NuevaAbertura.astro";
 ---
 
-<section class="about section" id="producto">
+<section class="about section section--alt section--divided" id="producto">
   <div class="container about__row">
     <div class="about__copy">
       <span class="eyebrow">Qué es {SITE.appName}</span>
@@ -13,23 +12,23 @@ import NuevaAbertura from "./NuevaAbertura.astro";
       </h2>
       <p class="lede about__lede">
         {SITE.appName} es un software pensado para carpinterías de aluminio.
-        Seleccionas el tipo de abertura, la serie de los perfiles, sus medidas y propiedades, y la app 
-        calcula automáticamente el costo total —sin planillas sueltas
-        ni cálculos a mano.
+        Seleccionás el tipo de abertura, la serie de los perfiles, sus medidas
+        y propiedades, y la app calcula automáticamente el costo total —sin
+        planillas sueltas ni cálculos a mano.
       </p>
 
       <ul class="about__points">
         <li>
-          <strong>Todas las aberturas.</strong> Corredizas, batientes, paños fijos,
-          puertas y sus combinaciones.
+          <strong>Todas las aberturas.</strong> Corredizas, batientes, paños
+          fijos, puertas y sus combinaciones.
         </li>
         <li>
-          <strong>Costos actualizados.</strong> El cálculo usa los precios de perfilería,
-          vidrio y accesorios que vos cargás.
+          <strong>Costos actualizados.</strong> El cálculo usa los precios de
+          perfilería, vidrio y accesorios que vos cargás.
         </li>
         <li>
-          <strong>Presupuesto en PDF.</strong> Un documento prolijo, listo para enviarle
-          al cliente por WhatsApp o email.
+          <strong>Presupuesto en PDF.</strong> Un documento prolijo, listo
+          para enviarle al cliente por WhatsApp o email.
         </li>
       </ul>
     </div>
@@ -71,6 +70,7 @@ import NuevaAbertura from "./NuevaAbertura.astro";
     position: relative;
     color: var(--color-ink-soft);
     font-size: 15px;
+    line-height: 1.5;
   }
 
   .about__points li::before {
@@ -89,38 +89,12 @@ import NuevaAbertura from "./NuevaAbertura.astro";
     font-weight: 600;
   }
 
-  .pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-
-  .fields-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
   @media (max-width: 940px) {
     .about__row {
       grid-template-columns: 1fr;
     }
     .about__art {
       margin-top: 4px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .fields-grid,
-    .stats-grid {
-      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

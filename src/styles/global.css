@@ -4,29 +4,59 @@
    tema/colores de toda la web.
    ============================================================ */
 :root {
-  /* --- Color --- */
-  --color-bg: #eef0f1;           /* fondo general, plateado claro (aluminio) */
-  --color-bg-alt: #e2e5e8;       /* paneles / secciones alternadas */
-  --color-surface: #ffffff;      /* tarjetas */
-  --color-ink: #14181b;          /* texto principal, grafito */
-  --color-ink-soft: #4c5459;     /* texto secundario */
-  --color-ink-faint: #8a9096;    /* texto terciario / captions */
-  --color-line: #c9d0d4;         /* separadores, bordes finos */
-  --color-line-strong: #aab3b8;
+  /* Soporte nativo del navegador: scrollbar y form controls oscuros
+     cuando el usuario tenga el SO en modo oscuro. */
+  color-scheme: light;
 
-  --color-accent: #1E3A8A;       /* azul "plano técnico" */
-  --color-accent-ink: #14181b;   /* azul oscuro, hover/texto sobre claro */
-  --color-accent-soft: #0adf98;  /* SOLO para UI de WhatsApp, no reusar como acento genérico */
-  --color-accent-tint: #dfe6f2;  /* fondo técnico suave, para badges de datos/números */
+  /* --- Backgrounds (escala de grises "aluminio") ---
+     bg y bg-alt estaban a ~5% de luminosidad de distancia: la
+     alternancia entre secciones era técnicamente correcta pero
+     invisible. Subimos bg y bajamos bg-alt para abrir la brecha
+     sin salirnos de la escala aluminio. */
+  --color-bg: #f4f6f7;            /* fondo general, plateado claro (aluminio) */
+  --color-bg-alt: #dde1e5;        /* paneles / secciones alternadas — contraste claro con --color-bg */
+  --color-bg-deep: #cdd3d8;       /* rellenos técnicos, beats de tabla */
 
-  --color-dark: #1E3A8A;         /* secciones oscuras */
-  --color-dark-surface: #1e2428;
-  --color-dark-line: #333b40;
+  /* --- Surfaces --- */
+  --color-surface: #ffffff;       /* tarjetas */
+  --color-surface-raised: #ffffff; /* tarjetas con sombra (alias semántico) */
+
+  /* --- Texto --- */
+  --color-ink: #14181b;           /* texto principal, grafito */
+  --color-ink-soft: #4c5459;      /* texto secundario */
+  --color-ink-faint: #8a9096;     /* texto terciario / captions */
+
+  /* --- Líneas --- */
+  --color-line: #c9d0d4;          /* separadores, bordes finos */
+  --color-line-strong: #aab3b8;   /* bordes hover / focus */
+
+  /* --- Accent (azul "plano técnico") ---
+     Todo lo derivado del accent se calcula con color-mix, así si
+     cambiás --color-accent, los tintes y hovers se recalculan solos. */
+  --color-accent: #1E3A8A;        /* azul principal */
+  --color-accent-hover: #16296B;  /* hover, presión */
+  --color-accent-ink: #ffffff;    /* texto/borde sobre accent */
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg));
+  --color-accent-tint-strong: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg));
+
+  /* --- Dark (fondos oscuros — secciones tipo DesktopApp / Footer) ---
+     Grafito casi negro, NO el azul. Así el azul se ve como acento
+     sobre el fondo oscuro, en vez de desaparecer contra él. */
+  --color-dark: #0e1116;
+  --color-dark-surface: #1a1f25;
+  --color-dark-surface-raised: #232a31;
+  --color-dark-line: #2c343c;
   --color-dark-ink: #eef0f1;
   --color-dark-ink-soft: #a7aeb3;
+  --color-dark-ink-faint: #6b7379;
+  --color-dark-accent: #6fb6de;    /* azul más claro, legible sobre dark */
+  --color-dark-accent-tint: color-mix(in srgb, var(--color-dark-accent) 18%, var(--color-dark));
 
+  /* --- WhatsApp (verde, SOLO UI de WhatsApp) --- */
   --color-whatsapp: #0adf98;
   --color-whatsapp-ink: #128c46;
+  --color-whatsapp-hover: #0ac884;
+  --color-whatsapp-text: #08381f;
 
   /* --- Tipografía --- */
   --font-display: "Space Grotesk", "Arial Narrow", sans-serif;
@@ -38,9 +68,13 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
+  --radius-pill: 100px;
+
+  /* --- Sombras --- */
   --shadow-sm: 0 1px 2px rgba(20, 24, 27, 0.06), 0 1px 1px rgba(20, 24, 27, 0.04);
   --shadow-md: 0 8px 24px rgba(20, 24, 27, 0.08), 0 2px 8px rgba(20, 24, 27, 0.05);
   --shadow-lg: 0 24px 60px rgba(20, 24, 27, 0.16);
+  --shadow-accent: 0 8px 24px color-mix(in srgb, var(--color-accent) 30%, transparent);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -81,7 +115,9 @@ body {
   font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
 img,
@@ -121,10 +157,40 @@ ul {
   list-style: none;
 }
 
+:target {
+  scroll-margin-top: 90px; /* compensa el header sticky */
+}
+
 :focus-visible {
   outline: 2.5px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-accent-tint-strong);
+  color: var(--color-ink);
+}
+
+/* Scrollbar styling (webkit + firefox) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-line-strong);
+  border-radius: 100px;
+  border: 2px solid var(--color-bg);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-ink-faint);
 }
 
 /* ============================================================
@@ -139,6 +205,99 @@ ul {
 
 .section {
   padding-block: clamp(64px, 10vw, 128px);
+  position: relative;
+}
+
+/* Primera sección justo después del header: padding-top reducido para
+   que el Hero no se sienta "perdido" con un espacio enorme arriba. */
+.section--first {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+/* ------------------------------------------------------------
+   Alternancia de fondos
+   El ritmo entre secciones se apoya en el fondo, no en el divisor.
+   Aplicá .section--alt a secciones alternas para que ninguna pareja
+   consecutiva comparta el mismo tono.
+   ------------------------------------------------------------ */
+.section--alt {
+  background: var(--color-bg-alt);
+}
+
+/* Divisor entre secciones — "borde de lámina" técnica.
+   Una línea base con ticks que cuelgan de ella, alineada al MISMO
+   eje que .container (no al borde del viewport) y desvanecida en las
+   puntas. Sin números: los de antes nunca caían sobre los ticks,
+   porque los ticks se repiten desde el borde izquierdo y el texto
+   iba centrado. Una regla que no mide se lee como calcomanía. */
+.section--divided {
+  padding-top: calc(clamp(64px, 10vw, 128px) + 26px);
+}
+
+.section--divided::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 56px), var(--container-w));
+  height: 13px;
+  pointer-events: none;
+  background:
+    /* ticks mayores: 13px, cada 120px */
+    repeating-linear-gradient(
+        90deg,
+        var(--color-line-strong) 0 1px,
+        transparent 1px 120px
+      )
+      0 0 / 100% 13px no-repeat,
+    /* ticks menores: 6px, cada 24px */
+    repeating-linear-gradient(
+        90deg,
+        var(--color-line) 0 1px,
+        transparent 1px 24px
+      )
+      0 0 / 100% 6px no-repeat,
+    /* línea base */
+    linear-gradient(var(--color-line-strong), var(--color-line-strong)) 0 0 /
+      100% 1px no-repeat;
+  /* Desvanece las puntas para que la regla no "choque" con el borde */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+/* Marca de registro central: rombo hueco sentado sobre la línea,
+   como el punto de cota de un plano. Hereda el fondo de la sección
+   vía currentColor-trick para que quede "calado" sobre la regla. */
+.section--divided::after {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 7px;
+  height: 7px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line-strong);
+  pointer-events: none;
+}
+
+/* Si la sección usa el fondo alterno, el rombo tiene que calarse
+   contra ESE fondo, no contra --color-bg. */
+.section--alt.section--divided::after {
+  background: var(--color-bg-alt);
 }
 
 .section-head {
@@ -152,23 +311,46 @@ ul {
   text-align: center;
 }
 
+/* --- Eyebrow (kicker de sección) ---
+   Chip sólido con ícono decorativo a la izquierda, en el color del accent.
+   Pensado para "anclar" visualmente el título de cada sección a su bloque. */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  font-weight: 600;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-accent);
+  background: var(--color-accent-tint);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+  padding: 6px 12px 6px 10px;
+  border-radius: var(--radius-pill);
   margin-bottom: 18px;
 }
 
 .eyebrow::before {
   content: "";
-  width: 20px;
-  height: 1.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--color-accent);
   flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* Variante para secciones oscuras (footer, paneles dark, etc.) */
+.eyebrow--dark {
+  background: var(--color-dark-accent-tint);
+  color: var(--color-dark-accent);
+  border-color: color-mix(in srgb, var(--color-dark-accent) 25%, transparent);
+}
+
+.eyebrow--dark::before {
+  background: var(--color-dark-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-dark-accent) 22%, transparent);
 }
 
 .h1 {
@@ -186,6 +368,7 @@ ul {
 .lede {
   font-size: clamp(1.05rem, 1.6vw, 1.2rem);
   color: var(--color-ink-soft);
+  line-height: 1.5;
 }
 
 .mono {
@@ -207,8 +390,10 @@ ul {
   font-size: 15.5px;
   border: 1px solid transparent;
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
-    background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    background-color 0.2s var(--ease), border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
   white-space: nowrap;
+  text-decoration: none;
 }
 
 .btn:active {
@@ -217,13 +402,13 @@ ul {
 
 .btn-primary {
   background: var(--color-whatsapp);
-  color: #08381f;
+  color: var(--color-whatsapp-text);
   box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
-  background: var(--color-whatsapp-ink);
-  color: #ffffff;
+  background: var(--color-whatsapp-hover);
+  color: var(--color-whatsapp-text);
   box-shadow: var(--shadow-md);
 }
 
@@ -311,7 +496,7 @@ ul {
   font-family: var(--font-mono);
   font-size: 12px;
   padding: 7px 13px;
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-line);
   color: var(--color-ink-soft);
   background: var(--color-bg);
@@ -320,7 +505,7 @@ ul {
 .ui-pill.is-active {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-accent-ink);
 }
 
 .ui-field {

@@ -16,6 +16,8 @@ import logoSvg from "../assets/carpintelabBlanco.svg?url";
     <nav class="footer__nav" aria-label="Enlaces del pie de página">
       <a href="#producto">Producto</a>
       <a href="#beneficios">Beneficios</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#contacto">Contacto</a>
       <a
         href={waLink(SITE.whatsappMessages.contact)}
         target="_blank"
@@ -25,8 +27,7 @@ import logoSvg from "../assets/carpintelabBlanco.svg?url";
     </nav>
 
     <p class="footer__copy">
-      © {year}
-      {SITE.appName}. Todos los derechos reservados.
+      © {year} {SITE.appName}. Todos los derechos reservados.
     </p>
   </div>
 </footer>
@@ -35,7 +36,7 @@ import logoSvg from "../assets/carpintelabBlanco.svg?url";
   .footer {
     background: var(--color-dark);
     color: var(--color-dark-ink-soft);
-    padding-block: 20px;
+    padding-block: 28px;
   }
 
   .footer__row {
@@ -56,11 +57,23 @@ import logoSvg from "../assets/carpintelabBlanco.svg?url";
     color: var(--color-dark-ink);
   }
 
+  .footer__brand img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
   .footer__nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 22px;
+    gap: 18px 22px;
     font-size: 13.5px;
+  }
+
+  .footer__nav a {
+    color: var(--color-dark-ink-soft);
+    transition: color 0.2s var(--ease);
   }
 
   .footer__nav a:hover {
