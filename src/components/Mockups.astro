@@ -1,0 +1,122 @@
+---
+import PDFmockup from "./PDFmockup.astro";
+---
+
+<section class="mockups section">
+  <div class="container">
+    <div class="mockups__grid">
+      <div class="section-head">
+        <span class="eyebrow">La app en la práctica</span>
+        <h2 class="h2">Cada presupuesto, ordenado y a un clic</h2>
+        <p class="lede about__lede">
+          Una vez hecho el presupuesto puedes generar un presupuesto en pdf
+          proligo, profecional y con el desglose de todo lo presupuestado, el
+          cual puedes enviar al cliente
+        </p>
+      </div>
+      <div>
+        <PDFmockup />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__lede {
+    margin-top: 20px;
+  }
+  .mockups__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .pdf-preview__tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    margin-bottom: 12px;
+  }
+
+  .pdf-page {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    padding: 26px 24px;
+    position: relative;
+  }
+
+  .pdf-page::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed var(--color-line);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .pdf-page__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  .pdf-page__brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .pdf-page__num {
+    font-size: 11px;
+    color: var(--color-ink-faint);
+  }
+
+  .pdf-page__client {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+
+  .pdf-page__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--color-line);
+    margin-bottom: 16px;
+  }
+
+  .pdf-page__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--color-ink-soft);
+  }
+
+  .pdf-page__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .pdf-page__total strong {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 860px) {
+    .mockups__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

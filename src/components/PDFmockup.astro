@@ -1,0 +1,445 @@
+---
+import logoSvg from "../assets/carpintelabBlanco.svg?url";
+// --- TYPES & INTERFACES ---
+export interface Item {
+  descripcion: string;
+  cantidad: number;
+  precioUn: number;
+  instalacion?: number;
+  descripcionInstalacion?: string;
+}
+
+export interface Presupuesto {
+  id: string | number;
+  fecha: string;
+  cliente: string;
+  items: Item[];
+  total: number;
+}
+
+export interface Usuario {
+  nombreEmpresa?: string;
+  direccion?: string;
+  telefonoCelular?: string;
+  email?: string;
+  tipoCuenta?: string;
+  numerCuenta?: string;
+  colorPrimario?: string;
+  colorSecundario?: string;
+  colorFondo?: string;
+  colorTexto?: string;
+  logoBase64?: string;
+}
+
+export interface Props {
+  datos?: Presupuesto;
+  usuario?: Usuario;
+}
+
+// --- DATOS POR DEFECTO DEL PDF ---
+const datosPdfDefault: Presupuesto = {
+  id: "1",
+  fecha: "31/08/26",
+  cliente: "Juan Pérez",
+  total: 950.80,
+  items: [
+    {
+      descripcion: "Ventana Corrediza Gala 2H 160.0 X 110.0cm, Color Gris oscuro Micro texturado, Vidrio Vidrio 4mm",
+      cantidad: 1,
+      precioUn: 463.87,
+      instalacion: 0
+    },
+    {
+      descripcion: "Ventana Corrediza Probba 2H 160.0 X 110.0cm, Color Blanco, Vidrio Vidrio 4mm, con Mosquitero",
+      cantidad: 1,
+      precioUn: 285.56,
+      instalacion: 0
+    },
+    {
+      descripcion: "Ventana Corrediza S 25 2H 160.0 X 110.0cm, Color Natural Anodizado, Vidrio Vidrio 4mm",
+      cantidad: 1,
+      precioUn: 201.37,
+      instalacion: 0
+    }
+  ]
+};
+
+const usuarioPdfDefault: Usuario = {
+  nombreEmpresa: "Carpintelab",
+  direccion: "Uruguay",
+  telefonoCelular: "Sin Celular",
+  email: "Sin eMail",
+  logoBase64: "", 
+  colorPrimario: "#2D3236",
+  colorSecundario: "#CC0000",
+  colorFondo: "rgba(255, 255, 255, 0.15)",
+  colorTexto: "#FFFFFF"
+};
+
+// --- RECEPCIÓN DE PROPS ---
+const { datos = datosPdfDefault, usuario = usuarioPdfDefault } = Astro.props;
+
+// --- PROCESAMIENTO DE DATOS ---
+const nombreEmpresa = usuario.nombreEmpresa || "Carpintelab";
+const direccion = usuario.direccion || "Sin Dirección";
+const telefono = usuario.telefonoCelular || "Sin Celular";
+const email = usuario.email || "Sin eMail";
+const tipoCuenta = usuario.tipoCuenta || "";
+const numerCuenta = usuario.numerCuenta || "";
+
+const colorPrimario = usuario.colorPrimario || "#2D3236";
+const colorSecundario = usuario.colorSecundario || "#CC0000";
+const colorFondo = usuario.colorFondo || "rgba(255, 255, 255, 0.15)";
+const colorTexto = usuario.colorTexto || "#FFFFFF";
+
+const formatCurrency = (value: number) => {
+  return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+---
+
+<div class="presupuesto-hoja">
+  <div class="head">
+    <h1>Presupuesto</h1>
+    <div class="logo-clientes">
+      <!-- Container Logo -->
+      <div class="logo-container">
+        <img src={logoSvg} alt="Logo" class="logo" width="90" height="90"/>
+      </div>
+      
+      <div class="clientes">
+        <div class="cliente">
+          <span class="cliente-linea"><strong>{nombreEmpresa}</strong></span>
+          <span class="cliente-linea"><strong>Dirección:</strong> {direccion}</span>
+          <span class="cliente-linea"><strong>Cel:</strong> {telefono}</span>
+          <span class="cliente-linea"><strong>eMail:</strong> {email}</span>
+        </div>
+        <div class="cliente">
+          <span class="cliente-linea"><strong>Cliente:</strong> {datos.cliente}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-bar">
+    <div class="badge">N° Presupuesto: P-{datos.id}</div>
+    <div class="badge">Fecha: {datos.fecha}</div>
+  </div>
+
+  <div class="presupuestos">
+    <table>
+      <thead>
+        <tr>
+          <th class="tituloProd">Productos</th>
+          <th>Uds.</th>
+          <th>Precio un.</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {datos.items.length === 0 ? (
+          <tr class="vacio">
+            <td colspan="4">No hay productos cargados en este presupuesto.</td>
+          </tr>
+        ) : (
+          datos.items.map((item, index) => {
+            const tieneInstalacion = (item.instalacion ?? 0) > 0;
+            const rowClass = index % 2 === 0 ? "row-even" : "row-odd";
+            const precioUnitarioMostrar = tieneInstalacion ? item.precioUn - item.instalacion! : item.precioUn;
+            const subtotalMostrar = precioUnitarioMostrar * item.cantidad;
+
+            return (
+              <>
+                <tr class={rowClass}>
+                  <td class="text-left">{item.descripcion}</td>
+                  <td>{item.cantidad}</td>
+                  <td class="monto">{formatCurrency(precioUnitarioMostrar)}</td>
+                  <td class="monto">{formatCurrency(subtotalMostrar)}</td>
+                </tr>
+                {tieneInstalacion && (
+                  <tr class={`${rowClass} fila-instalacion`}>
+                    <td class="text-left">↳ Instalación: {item.descripcionInstalacion || 'Servicio de instalación'}</td>
+                    <td>{item.cantidad}</td>
+                    <td class="monto">{formatCurrency(item.instalacion!)}</td>
+                    <td class="monto">{formatCurrency(item.instalacion! * item.cantidad)}</td>
+                  </tr>
+                )}
+              </>
+            );
+          })
+        )}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="total-container">
+    <table class="total-table">
+      <tbody>
+        <tr>
+          <td class="total-label">TOTAL:</td>
+          <td class="total-value">{formatCurrency(datos.total)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider" />
+
+  {numerCuenta && tipoCuenta && (
+    <div class="footer-nota">
+      <strong>Transferencias a {tipoCuenta}, numero de cuenta:</strong> {numerCuenta}
+    </div>
+  )}
+</div>
+
+<style define:vars={{ colorPrimario, colorSecundario, colorFondo, colorTexto }}>
+  .presupuesto-hoja {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    width: 100%;
+    /* Eliminamos el max-width fijo y el overflow */
+    padding: 20px;
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.45;
+    box-sizing: border-box;
+    border-radius: 8px; /* Opcional: para que encaje mejor con tu UI */
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .presupuesto-hoja * {
+    box-sizing: border-box;
+  }
+
+  /* --- ENCABEZADO --- */
+  .head {
+    width: 100%;
+    background-color: var(--colorPrimario);
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--colorTexto);
+  }
+
+  h1 {
+    font-size: 20px; /* Reducido para la web */
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--colorTexto);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 16px;
+    width: 100%;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 12px;
+  }
+
+  /* --- CONTENEDOR FLEX PRINCIPAL DEL HEADER --- */
+  .logo-clientes {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 16px;
+    flex-wrap: wrap; /* Permite que baje en pantallas chicas */
+  }
+
+  .logo-container {
+    width: 120px; 
+    min-height: 90px; 
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    flex-shrink: 0;
+  }
+
+  .logo {
+    max-width: 100%;
+    max-height: 900px; 
+    width: auto;
+    height: auto;
+    object-fit: contain; 
+    display: block;
+  }
+
+  .clientes {
+    display: flex;
+    gap: 12px;
+    flex: 1; 
+    min-width: 200px;
+    flex-wrap: wrap;
+  }
+
+  .cliente {
+    background-color: var(--colorFondo);
+    color: var(--colorTexto);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    flex: 1; 
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cliente strong {
+    font-weight: 700;
+    color: var(--colorTexto);
+    display: inline-block;
+    margin-right: 4px;
+  }
+  
+  .cliente-linea {
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* --- N° PRESUPUESTO / FECHA --- */
+  .info-bar {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge {
+    background-color: var(--colorSecundario);
+    color: var(--colorTexto);
+    font-weight: bold;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* --- TABLAS --- */
+  .presupuestos {
+    margin: 20px 0 16px 0;
+    width: 100%;
+    overflow-x: auto; /* Solo la tabla scrollea si es MUY pequeña */
+  }
+
+  table {
+    width: 100%;
+    /* Eliminado el min-width: 600px que rompía todo */
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: table-header-group;
+    border: 1px solid var(--colorTexto);
+  }
+
+  th {
+    background-color: var(--colorPrimario);
+    color: var(--colorTexto);
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .tituloProd {
+    text-align: left;
+    padding-left: 12px;
+  }
+
+  td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e2e6ea;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .text-left {
+    text-align: left;
+  }
+
+  .monto {
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .row-even { background-color: #f8fafc; }
+  .row-odd { background-color: #ffffff; }
+
+  .fila-instalacion td {
+    border-top: none;
+    padding-top: 0;
+    font-size: 11px;
+    font-style: italic;
+    color: #6b7280;
+  }
+
+  .fila-instalacion .text-left {
+    padding-left: 20px;
+  }
+
+  .vacio td {
+    padding: 20px;
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+  }
+
+  /* --- TOTALES --- */
+  .total-container {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .total-table {
+    width: auto;
+    min-width: 200px;
+    border-collapse: collapse;
+  }
+
+  .total-label {
+    color: #2c3e50;
+    text-align: right;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+  }
+
+  .total-value {
+    background-color: var(--colorSecundario);
+    color: var(--colorTexto);
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 4px;
+  }
+
+  .divider {
+    height: 3px;
+    background: linear-gradient(to right, var(--colorPrimario), var(--colorSecundario));
+    border: none;
+    margin: 24px 0 12px 0;
+    border-radius: 2px;
+  }
+
+  .footer-nota {
+    text-align: center;
+    font-size: 11px;
+    color: #9ca3af;
+  }
+
+  .footer-nota strong {
+    color: #6b7280;
+  }
+</style>

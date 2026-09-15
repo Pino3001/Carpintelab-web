@@ -1,0 +1,148 @@
+---
+const steps = [
+  {
+    n: "01",
+    title: "Cargás la abertura",
+    text: "Elegís el tipo —corrediza, batiente, paño fijo o puerta— y cargás ancho, alto, línea de perfil y vidrio.",
+  },
+  {
+    n: "02",
+    title: "La app calcula",
+    text: "Perfiles, vidrio, accesorios y costos, usando los precios que vos mismo cargaste en el sistema.",
+  },
+  {
+    n: "03",
+    title: "Generás el PDF",
+    text: "El presupuesto queda listo como documento, para enviarlo por WhatsApp o email sin retocar nada.",
+  },
+];
+
+// Reemplazá estos dos valores por los tuyos (Media Library de Cloudinary).
+// No hace falta la API key/secret acá: la URL de reproducción es pública.
+const CLOUDINARY_CLOUD_NAME = "diswgj0ld";
+const CLOUDINARY_VIDEO_ID = "demo_carpintelab_jxtoh6"; // ej: "how-it-works-demo"
+
+const videoBase = `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/video/upload`;
+const posterUrl = `${videoBase}/f_auto,q_auto/${CLOUDINARY_VIDEO_ID}.jpg`;
+const webmUrl = `${videoBase}/f_webm,q_auto/${CLOUDINARY_VIDEO_ID}.webm`;
+const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
+---
+
+<section class="how section" id="como-funciona">
+  <div class="container how__row">
+    <div class="section-head">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="h2">De la medida al presupuesto, en tres pasos</h2>
+
+      <ul class="how__points">
+        {steps.map((s) => (
+          <li>
+            <span class="how__points-num mono">{s.n}</span>
+            <p><strong>{s.title}.</strong> {s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="how__video">
+      <video
+        class="how__video-el"
+        controls
+        preload="metadata"
+        playsinline
+        poster={posterUrl}
+      >
+        <source src={webmUrl} type="video/webm" />
+        <source src={mp4Url} type="video/mp4" />
+        Tu navegador no soporta la reproducción de video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how__row {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(32px, 6vw, 64px);
+    align-items: center;
+  }
+
+  .how__points {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .how__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .how__points p {
+    color: var(--color-ink-soft);
+    font-size: 15px;
+  }
+
+  .how__points strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .how__points-num {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  /* Marco tipo celular: la grabación es 9:16, no 16:9 */
+  .how__video {
+    position: relative;
+    width: min(100%, 340px);
+    margin-inline: auto;
+    padding: 14px 10px;
+    border-radius: 36px;
+    background: var(--color-ink);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .how__video::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--color-dark-line);
+  }
+
+  .how__video-el {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 24px;
+    object-fit: fill;
+    background: var(--color-ink);
+  }
+
+  @media (max-width: 860px) {
+    .how__row {
+      grid-template-columns: 1fr;
+    }
+    .how__video {
+      margin-top: 12px;
+    }
+  }
+</style>

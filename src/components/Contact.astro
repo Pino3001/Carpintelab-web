@@ -1,0 +1,97 @@
+---
+import { SITE, waLink } from "../config";
+---
+
+<section class="contact section" id="contacto">
+  <div class="container">
+    <div class="contact__panel">
+      <span class="eyebrow">Empezar</span>
+      <h2 class="h2 contact__title">Pedí tu prueba gratuita por WhatsApp</h2>
+      <p class="lede contact__lede">
+        Una vez calculada la abertura, podrás generar automáticamente un presupuesto 
+        en PDF con un diseño claro y profesional. El documento incluye el desglose 
+        detallado de todos los materiales y costos, 
+        facilitando su revisión y posterior envío al cliente.
+
+      </p>
+
+      <a class="btn btn-primary contact__cta" href={waLink(SITE.whatsappMessages.trial)} target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.36 2 11.74c0 2.06.62 3.97 1.69 5.56L2 22l4.86-1.62A10.1 10.1 0 0012 21.5c5.52 0 10-4.36 10-9.76S17.52 2 12 2zm5.2 13.9c-.22.62-1.28 1.2-1.77 1.24-.45.05-1.02.07-1.65-.1-.38-.11-.87-.28-1.5-.55-2.64-1.14-4.36-3.79-4.5-3.97-.13-.18-1.08-1.43-1.08-2.73 0-1.3.68-1.94.93-2.2.24-.27.53-.33.7-.33h.5c.16 0 .38-.02.58.45.22.53.75 1.82.81 1.95.07.13.11.29.02.47-.09.18-.14.29-.27.44-.13.16-.28.35-.4.47-.13.13-.27.27-.12.53.16.27.7 1.17 1.51 1.9 1.04.94 1.92 1.24 2.19 1.38.27.13.42.11.58-.07.16-.18.68-.8.86-1.07.18-.27.36-.22.6-.13.24.09 1.53.73 1.79.86.27.13.44.2.51.31.07.13.07.71-.15 1.32z"/>
+        </svg>
+        Escribir a soporte
+      </a>
+
+      <ul class="contact__reasons">
+        <li>La aplicación se adapta a tus necesidades</li>
+        <li>Te ayudamos a cargar tus primeros precios</li>
+        <li>Sin compromiso durante la prueba</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+    .contact {
+    background: linear-gradient(
+      to bottom,
+      var(--color-bg) 0%,
+      var(--color-bg-alt) 8%,
+      var(--color-bg-alt) 92%,
+      var(--color-bg) 100%
+    );
+  }
+  .contact__panel {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+    padding: clamp(40px, 6vw, 64px) clamp(24px, 6vw, 56px);
+    border: 1.5px dashed var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .contact__panel .eyebrow {
+    margin-inline: auto;
+  }
+
+  .contact__title {
+    margin-top: 6px;
+  }
+
+  .contact__lede {
+    margin-top: 16px;
+    margin-inline: auto;
+    max-width: 48ch;
+  }
+
+  .contact__cta {
+    margin-top: 32px;
+  }
+
+  .contact__reasons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    margin-top: 30px;
+  }
+
+  .contact__reasons li {
+    font-size: 13px;
+    color: var(--color-ink-faint);
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .contact__reasons li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-whatsapp-ink);
+  }
+</style>

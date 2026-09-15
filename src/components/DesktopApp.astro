@@ -1,0 +1,199 @@
+---
+import { SITE, waLink } from "../config";
+---
+
+<section class="desktop section" id="escritorio">
+  <div class="container desktop__row">
+    <div data-reveal>
+      <span class="eyebrow eyebrow--dark">Aplicación de escritorio</span>
+      <h2 class="h2 desktop__title">
+        Además de la web, la tenés instalada en tu computadora
+      </h2>
+      <p class="lede desktop__lede">
+        {SITE.appName} también existe como aplicación de escritorio, para
+        trabajar directamente en la computadora del taller o la oficina técnica,
+        sin depender de una pestaña del navegador ni de la conexión.
+      </p>
+
+      <ul class="desktop__points">
+        <li>Pensada para el uso diario de una carpintería: rápida y sin distracciones.</li>
+        <li>Misma lógica de cálculo que la versión web, en una ventana propia.</li>
+        <li>La instalamos junto con vos y te acompañamos en la puesta en marcha.</li>
+      </ul>
+
+      <div class="desktop__ctas">
+        <a class="btn btn-primary" href={waLink(SITE.whatsappMessages.contact)} target="_blank" rel="noopener">
+          Pedir acceso a la app de escritorio
+        </a>
+      </div>
+      <p class="desktop__note">
+        Por ahora se entrega directamente por nuestro equipo, a pedido.
+      </p>
+    </div>
+
+    <div class="desktop__art" data-reveal>
+      <div class="monitor">
+        <div class="monitor__screen">
+          <span class="monitor__mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="34" height="34">
+              <rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <line x1="14" y1="2" x2="14" y2="26" stroke="currentColor" stroke-width="2.2"/>
+              <line x1="8" y1="8" x2="8" y2="20" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+            </svg>
+          </span>
+          <span class="monitor__name">{SITE.appName}</span>
+          <span class="monitor__badge">Bajo pedido</span>
+        </div>
+        <div class="monitor__stand" aria-hidden="true"></div>
+        <div class="monitor__base" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .desktop {
+    background: var(--color-dark);
+    color: var(--color-dark-ink);
+  }
+
+  .desktop__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.75fr);
+    gap: clamp(32px, 6vw, 64px);
+    align-items: center;
+  }
+
+  .eyebrow--dark {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: #bcdcf1;
+  }
+
+  .eyebrow--dark::before {
+    background: #6fb6de;
+  }
+
+  .desktop__title {
+    color: var(--color-dark-ink);
+    margin-top: 4px;
+  }
+
+  .desktop__lede {
+    color: var(--color-dark-ink-soft);
+    margin-top: 20px;
+    max-width: 50ch;
+  }
+
+  .desktop__points {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .desktop__points li {
+    padding-left: 20px;
+    position: relative;
+    font-size: 14.5px;
+    color: var(--color-dark-ink-soft);
+  }
+
+  .desktop__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background: #6fb6de;
+  }
+
+  .desktop__ctas {
+    margin-top: 30px;
+  }
+
+  .desktop__note {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--color-dark-ink-soft);
+  }
+
+  .desktop__art {
+    display: flex;
+    justify-content: center;
+  }
+
+  .monitor {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .monitor__screen {
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-dark-line);
+    border-radius: 14px;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .monitor__mark {
+    color: #6fb6de;
+  }
+
+  .monitor__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--color-dark-ink);
+  }
+
+  .monitor__badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    color: #bcdcf1;
+    padding: 4px 9px;
+    border-radius: 100px;
+  }
+
+  .monitor__stand {
+    width: 14px;
+    height: 26px;
+    background: var(--color-dark-surface);
+    border-inline: 1px solid var(--color-dark-line);
+    margin-inline: auto;
+  }
+
+  .monitor__base {
+    width: 96px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-dark-line);
+    margin-inline: auto;
+  }
+
+  @media (max-width: 860px) {
+    .desktop__row {
+      grid-template-columns: 1fr;
+    }
+    .desktop__art {
+      margin-top: 8px;
+    }
+    .monitor {
+      max-width: 260px;
+    }
+  }
+</style>

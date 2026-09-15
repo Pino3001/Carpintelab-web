@@ -1,0 +1,447 @@
+/* ============================================================
+   DESIGN TOKENS
+   Este es el único lugar que necesitás tocar para cambiar el
+   tema/colores de toda la web.
+   ============================================================ */
+:root {
+  /* --- Color --- */
+  --color-bg: #eef0f1;           /* fondo general, plateado claro (aluminio) */
+  --color-bg-alt: #e2e5e8;       /* paneles / secciones alternadas */
+  --color-surface: #ffffff;      /* tarjetas */
+  --color-ink: #14181b;          /* texto principal, grafito */
+  --color-ink-soft: #4c5459;     /* texto secundario */
+  --color-ink-faint: #8a9096;    /* texto terciario / captions */
+  --color-line: #c9d0d4;         /* separadores, bordes finos */
+  --color-line-strong: #aab3b8;
+
+  --color-accent: #1E3A8A;       /* azul "plano técnico" */
+  --color-accent-ink: #14181b;   /* azul oscuro, hover/texto sobre claro */
+  --color-accent-soft: #0adf98;  /* SOLO para UI de WhatsApp, no reusar como acento genérico */
+  --color-accent-tint: #dfe6f2;  /* fondo técnico suave, para badges de datos/números */
+
+  --color-dark: #1E3A8A;         /* secciones oscuras */
+  --color-dark-surface: #1e2428;
+  --color-dark-line: #333b40;
+  --color-dark-ink: #eef0f1;
+  --color-dark-ink-soft: #a7aeb3;
+
+  --color-whatsapp: #0adf98;
+  --color-whatsapp-ink: #128c46;
+
+  /* --- Tipografía --- */
+  --font-display: "Space Grotesk", "Arial Narrow", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+
+  /* --- Layout --- */
+  --container-w: 1180px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(20, 24, 27, 0.06), 0 1px 1px rgba(20, 24, 27, 0.04);
+  --shadow-md: 0 8px 24px rgba(20, 24, 27, 0.08), 0 2px 8px rgba(20, 24, 27, 0.05);
+  --shadow-lg: 0 24px 60px rgba(20, 24, 27, 0.16);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.section {
+  padding-block: clamp(64px, 10vw, 128px);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.section-head--center {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 18px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1.5px;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.h1 {
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
+}
+
+.h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+}
+
+.h3 {
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+}
+
+.lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: var(--color-ink-soft);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15.5px;
+  border: 1px solid transparent;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-whatsapp);
+  color: #08381f;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--color-whatsapp-ink);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-dark {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.btn-dark:hover {
+  background: #000;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.btn-ghost-invert {
+  background: transparent;
+  border-color: var(--color-dark-line);
+  color: var(--color-dark-ink);
+}
+
+.btn-ghost-invert:hover {
+  border-color: var(--color-dark-ink-soft);
+  background: var(--color-dark-surface);
+}
+
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+/* Por defecto TODO es visible: el contenido nunca depende de JS para
+   mostrarse. Solo lo ocultamos cuando reveal.js confirma, al cargar,
+   que el elemento está debajo del pliegue — recién ahí lo anima al
+   entrar en el viewport. Así, sin JS o si algo falla, se ve todo. */
+[data-reveal],
+[data-reveal-group] > * {
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+[data-reveal-group].reveal-pending > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+[data-reveal-group] > *:nth-child(1) { transition-delay: 0.03s; }
+[data-reveal-group] > *:nth-child(2) { transition-delay: 0.11s; }
+[data-reveal-group] > *:nth-child(3) { transition-delay: 0.19s; }
+[data-reveal-group] > *:nth-child(4) { transition-delay: 0.27s; }
+[data-reveal-group] > *:nth-child(5) { transition-delay: 0.35s; }
+[data-reveal-group] > *:nth-child(6) { transition-delay: 0.43s; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].reveal-pending,
+  [data-reveal-group].reveal-pending > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   UI MOCKUP PRIMITIVES
+   Piezas simplificadas para armar previews de pantallas de la
+   app sin usar capturas reales. Se usan dentro de <AppMockup />.
+   ============================================================ */
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 7px 13px;
+  border-radius: 100px;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+  background: var(--color-bg);
+}
+
+.ui-pill.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.ui-field {
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--color-bg);
+}
+
+.ui-field__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+.ui-field__value {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.ui-stat {
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
+
+.ui-stat__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-faint);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.ui-stat__value {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.ui-divider {
+  height: 1px;
+  background: var(--color-line);
+  border: none;
+  margin: 18px 0;
+}
+
+.ui-total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ui-total-bar__amount {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ui-total-bar__amount span:first-child {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-faint);
+}
+
+.ui-total-bar__amount strong {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ui-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-faint);
+  font-weight: 500;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ui-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+}
+
+.ui-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ui-table td:first-child {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.ui-table td:last-child {
+  text-align: right;
+  font-family: var(--font-mono);
+  color: var(--color-ink);
+}

@@ -1,0 +1,855 @@
+---
+// Componente NuevaAbertura.astro
+---
+
+<div class="mockup-wrapper">
+  <div class="phone-frame">
+    <div class="app-container">
+      <!-- Top App Bar -->
+      <header class="top-app-bar">
+        <h1 class="top-title">Ventana Corrediza</h1>
+      </header>
+
+      <!-- Contenido desplazable -->
+      <main class="scroll-content">
+        <!-- Sección Dimensiones -->
+        <section class="card-section expanded">
+          <div class="section-header">
+            <span class="section-title">Dimensiones</span>
+            <span class="section-summary">150 x 120 cm</span>
+          </div>
+          <div class="section-content">
+            <div class="input-row">
+              <div class="input-group">
+                <label class="input-label">Ancho</label>
+                <div class="input-wrapper">
+                  <input type="text" value="150" class="text-field" />
+                  <span class="input-suffix">cm</span>
+                </div>
+              </div>
+              <span class="separator-icon">×</span>
+              <div class="input-group">
+                <label class="input-label">Alto</label>
+                <div class="input-wrapper">
+                  <input type="text" value="120" class="text-field" />
+                  <span class="input-suffix">cm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección Cantidad de Hojas -->
+        <section class="card-section expanded">
+          <div class="section-header">
+            <span class="section-title">Cantidad de Hojas</span>
+            <span class="section-summary">2 hojas</span>
+          </div>
+          <div class="section-content">
+            <div class="segmented-buttons">
+              <button class="segment-btn selected">2 hojas</button>
+              <button class="segment-btn">3 hojas</button>
+              <button class="segment-btn">4 hojas</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección Color -->
+        <section class="card-section expanded">
+          <div class="section-header">
+            <span class="section-title">Color</span>
+            <span class="section-summary">Blanco</span>
+          </div>
+          <div class="section-content">
+            <div class="selector-field">
+              <label class="input-label">Color de aluminio</label>
+              <div class="selector-wrapper">
+                <span>Blanco</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7 10l5 5 5-5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección Vidrio -->
+        <section class="card-section expanded">
+          <div class="section-header">
+            <span class="section-title">Vidrio</span>
+            <span class="section-summary">Vidrio templado 4mm</span>
+          </div>
+          <div class="section-content">
+            <div class="selector-field">
+              <label class="input-label">Tipo de Vidrio</label>
+              <div class="selector-wrapper">
+                <span>Vidrio templado 4mm</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7 10l5 5 5-5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección Cortina -->
+        <section class="card-section expanded">
+          <div class="section-header">
+            <span class="section-title">Cortina</span>
+            <span class="section-summary">Sin Cortina Seleccionada</span>
+          </div>
+          <div class="section-content">
+            <div class="selector-field">
+              <label class="input-label">Tipo de Cortina</label>
+              <div class="selector-wrapper">
+                <span>Seleccionar...</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7 10l5 5 5-5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección Adicionales -->
+        <section class="card-section expanded adicionales-section">
+          <div class="section-header">
+            <span class="section-title">Adicionales</span>
+            <span class="section-summary"
+              >Mosquitero, Tapa junta, Marco 45°</span
+            >
+          </div>
+          <div class="section-content">
+            <!-- Opción Mosquitero -->
+            <div class="additional-option" data-title="Mosquitero">
+              <div class="option-text">
+                <span class="option-title">Mosquitero</span>
+                <span
+                  class="option-subtitle"
+                  data-active-text="Incluido"
+                  data-inactive-text="No incluido">Incluido</span
+                >
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <hr class="option-divider" />
+
+            <!-- Opción Tapa junta -->
+            <div class="additional-option" data-title="Tapa junta">
+              <div class="option-text">
+                <span class="option-title">Tapa junta</span>
+                <span
+                  class="option-subtitle"
+                  data-active-text="Incluida"
+                  data-inactive-text="No incluida">Incluida</span
+                >
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <hr class="option-divider" />
+
+            <!-- Opción Marco 45° -->
+            <div class="additional-option" data-title="Marco 45°">
+              <div class="option-text">
+                <span class="option-title">Marco 45°</span>
+                <span
+                  class="option-subtitle"
+                  data-active-text="Marco 45°"
+                  data-inactive-text="Marco común">Marco 45°</span
+                >
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <hr class="option-divider" />
+
+            <!-- Botón de accesorios opcionales (si llevaAccesorios = true) -->
+            <button class="btn-accessories">Accesorios opcionales</button>
+          </div>
+        </section>
+
+        <!-- Sección Costos -->
+        <section class="card-section expanded">
+          <div class="section-header">
+            <span class="section-title">Costos</span>
+            <span class="section-summary">10% M.O. · 50 USD instalación</span>
+          </div>
+          <div class="section-content">
+            <div class="input-row">
+              <div class="input-group">
+                <label class="input-label">Mano de obra</label>
+                <div class="input-wrapper">
+                  <input type="text" value="10" class="text-field" />
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Instalación</label>
+                <div class="input-wrapper">
+                  <input type="text" value="50" class="text-field" />
+                  <span class="input-suffix">USD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección Extras -->
+        <section class="card-section expanded">
+          <div class="section-header">
+            <span class="section-title">Extras Adicionales</span>
+            <span class="section-summary">--</span>
+          </div>
+          <div class="section-content">
+            <div class="input-row">
+              <div class="input-group flex-2">
+                <label class="input-label">Descripción</label>
+                <div class="input-wrapper">
+                  <input type="text" placeholder="Extra" class="text-field" />
+                </div>
+              </div>
+              <div class="input-group flex-1">
+                <label class="input-label">Precio</label>
+                <div class="input-wrapper">
+                  <input type="text" placeholder="0" class="text-field" />
+                  <span class="input-suffix">$</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección Cantidad de Unidades -->
+        <section class="card-section quantity-card">
+          <div class="quantity-row">
+            <span class="quantity-label">Cantidad de unidades</span>
+            <div class="quantity-controls">
+              <button class="icon-btn" aria-label="Restar">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M5 12h14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"></path>
+                </svg>
+              </button>
+              <span class="quantity-value">1</span>
+              <button class="icon-btn" aria-label="Sumar">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 5v14M5 12h14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Botones de acción -->
+        <div class="action-buttons">
+          <button class="btn-primary">Aceptar</button>
+          <button class="btn-outlined">Deshacer</button>
+        </div>
+      </main>
+
+      <!-- Bottom Bar con precio -->
+      <footer class="bottom-bar">
+        <span class="price-label">Precio estimado</span>
+        <span class="price-value">$ 1.250,00</span>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Estilos scoped, solo afectan a este componente */
+  .mockup-wrapper {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    font-family:
+      "Roboto",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    --md-primary: #1e3a8a;
+    --md-on-primary: #ffffff;
+    --md-primary-container: #c9e6ff;
+    --md-on-primary-container: #001e2d;
+    --md-surface: #fdfcff;
+    --md-surface-variant: #e1e2ec;
+    --md-on-surface: #1a1c1e;
+    --md-on-surface-variant: #44474e;
+    --md-outline: #74777f;
+    --md-outline-variant: #c4c6d0;
+    --md-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  .phone-frame {
+    background: var(--md-surface);
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 660px; /* Altura fija para simular pantalla */
+  }
+
+  .app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* Top App Bar */
+  .top-app-bar {
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    display: flex;
+    align-items: center;
+    padding: 18px 16px;
+    box-shadow: var(--md-shadow);
+    z-index: 10;
+  }
+
+  .top-title {
+    flex: 1;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .icon-button {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+  }
+
+  .icon-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Scroll Content */
+  .scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 0;
+    background-color: var(--md-surface);
+    min-height: 0;
+  }
+
+  /* Card Section */
+  .card-section {
+    background: var(--md-surface);
+    margin: 4px 16px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--md-outline-variant);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+  }
+
+  .section-title {
+    font-weight: 600;
+    color: var(--md-on-surface);
+    font-size: 0.95rem;
+  }
+
+  .section-summary {
+    color: var(--md-on-surface-variant);
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-left: 8px;
+  }
+
+  .section-content {
+    padding: 0 16px 16px;
+  }
+
+  /* Inputs */
+  .input-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0; /* Evita desbordamiento */
+  }
+
+  .flex-2 {
+    flex: 2;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+
+  .input-label {
+    font-size: 0.75rem;
+    color: var(--md-on-surface-variant);
+    font-weight: 500;
+    margin-left: 4px;
+  }
+
+  .input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--md-outline);
+    border-radius: 8px;
+    padding: 0 8px;
+    background: white;
+    height: 48px;
+    min-width: 0;
+  }
+
+  .text-field {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: 8px 4px;
+    min-width: 0;
+    background: transparent;
+    width: 100%;
+  }
+
+  .input-suffix {
+    color: var(--md-on-surface-variant);
+    font-size: 0.85rem;
+    margin-left: 4px;
+    flex-shrink: 0;
+  }
+
+  .separator-icon {
+    align-self: center;
+    color: var(--md-on-surface-variant);
+    font-size: 1.5rem;
+    padding-top: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Selector desplegable */
+  .selector-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .selector-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--md-outline);
+    border-radius: 8px;
+    padding: 12px 12px;
+    background: white;
+    height: 48px;
+    color: var(--md-on-surface);
+  }
+
+  /* Segmented Buttons */
+  .segmented-buttons {
+    display: flex;
+    border: 1px solid var(--md-outline);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 48px;
+    width: 100%;
+  }
+
+  .segment-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    font-weight: 600;
+    color: var(--md-on-surface);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.85rem;
+    min-width: 0;
+  }
+
+  .segment-btn + .segment-btn {
+    border-left: 1px solid var(--md-outline);
+  }
+
+  .segment-btn.selected {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+  }
+
+  /* Quantity card */
+  .quantity-card {
+    background: var(--md-surface);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--md-outline-variant);
+  }
+
+  .quantity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+  }
+
+  .quantity-label {
+    font-weight: 600;
+    color: var(--md-on-surface);
+  }
+
+  .quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quantity-value {
+    font-weight: 700;
+    font-size: 1.1rem;
+    min-width: 24px;
+    text-align: center;
+  }
+
+  .icon-btn {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  /* Botones de acción */
+  .action-buttons {
+    display: flex;
+    gap: 12px;
+    padding: 8px 16px;
+    margin-bottom: 8px;
+  }
+
+  .btn-primary {
+    flex: 1;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    border: none;
+    padding: 12px;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .btn-outlined {
+    flex: 1;
+    background: transparent;
+    border: 1px solid var(--md-outline);
+    color: var(--md-primary);
+    padding: 12px;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  /* Bottom Bar */
+  .bottom-bar {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .price-label {
+    font-weight: 600;
+    color: var(--md-surface-variant);
+    font-size: 0.9rem;
+  }
+
+  .price-value {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--md-surface-variant);
+  }
+
+  /* Opciones adicionales */
+  .additional-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+  }
+
+  .option-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .option-title {
+    font-weight: 600;
+    color: var(--md-on-surface);
+    font-size: 0.95rem;
+  }
+
+  .option-subtitle {
+    font-size: 0.8rem;
+    color: var(--md-outline);
+  }
+
+  .option-divider {
+    border: none;
+    border-top: 1px solid var(--md-outline-variant);
+    margin: 8px 0;
+  }
+
+  /* Interruptor (Switch) */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--md-outline-variant);
+    transition: 0.3s;
+    border-radius: 28px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+  }
+
+  .switch input:checked + .slider {
+    background-color: var(--md-primary);
+  }
+
+  .switch input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+
+  /* Botón de accesorios */
+  .btn-accessories {
+    width: 100%;
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-accessories:hover {
+    opacity: 0.85;
+  }
+
+  @media (max-width: 480px) {
+    .phone-frame {
+      border-radius: 0;
+      height: auto;
+      max-height: 80vh;
+    }
+  }
+</style>
+
+<script>
+  // Segmentos de hojas
+  const segmentBtns = document.querySelectorAll(".segment-btn");
+  segmentBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      segmentBtns.forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+
+      const section = btn.closest(".card-section");
+      const summary = section?.querySelector(".section-summary");
+      if (summary && btn.textContent) {
+        summary.textContent = btn.textContent.trim();
+      }
+    });
+  });
+
+  // Controles de cantidad
+  const minusBtn = document.querySelector('.icon-btn[aria-label="Restar"]');
+  const plusBtn = document.querySelector('.icon-btn[aria-label="Sumar"]');
+  const quantityValue = document.querySelector(".quantity-value");
+
+  if (minusBtn && plusBtn && quantityValue) {
+    let quantity = 1;
+    minusBtn.addEventListener("click", () => {
+      if (quantity > 1) {
+        quantity--;
+        quantityValue.textContent = String(quantity);
+      }
+    });
+    plusBtn.addEventListener("click", () => {
+      quantity++;
+      quantityValue.textContent = String(quantity);
+    });
+  }
+
+  // Actualizar subtítulos de opciones adicionales y resumen de sección
+  const additionalOptions = document.querySelectorAll(".additional-option");
+  const summaryAdicionales = document.querySelector(
+    ".adicionales-section .section-summary",
+  );
+
+  function updateAdicionalesSummary() {
+    if (!summaryAdicionales) return;
+    const activeTitles: any[] = [];
+    additionalOptions.forEach((option: any) => {
+      const checkbox: any = option.querySelector('input[type="checkbox"]');
+      if (checkbox?.checked) {
+        const title = option.dataset.title;
+        if (title) activeTitles.push(title);
+      }
+    });
+    summaryAdicionales.textContent =
+      activeTitles.length > 0
+        ? activeTitles.join(", ")
+        : "Ninguno seleccionado";
+  }
+
+  additionalOptions.forEach((option: any) => {
+    const checkbox = option.querySelector('input[type="checkbox"]');
+    const subtitle = option.querySelector(".option-subtitle");
+    if (checkbox && subtitle) {
+      const updateSubtitle = () => {
+        const activeText: any = subtitle.dataset.activeText || "Incluido";
+        const inactiveText: any = subtitle.dataset.inactiveText || "No incluido";
+        subtitle.textContent = checkbox.checked ? activeText : inactiveText;
+        updateAdicionalesSummary();
+      };
+      checkbox.addEventListener("change", updateSubtitle);
+      // Inicializar al cargar
+      updateSubtitle();
+    }
+  });
+
+  // Colapso de secciones (opcional)
+  const sectionHeaders = document.querySelectorAll(".section-header");
+  sectionHeaders.forEach((header: any) => {
+    header.addEventListener("click", () => {
+      const section = header.parentElement;
+      const content = section?.querySelector(".section-content");
+      if (section && content) {
+        const isHidden = content.style.display === "none";
+        content.style.display = isHidden ? "block" : "none";
+        section.classList.toggle("expanded", isHidden);
+      }
+    });
+  });
+</script>

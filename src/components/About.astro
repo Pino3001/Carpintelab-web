@@ -1,0 +1,126 @@
+---
+import { SITE } from "../config";
+import AppMockup from "./AppMockup.astro";
+import NuevaAbertura from "./NuevaAbertura.astro";
+---
+
+<section class="about section" id="producto">
+  <div class="container about__row">
+    <div class="about__copy">
+      <span class="eyebrow">Qué es {SITE.appName}</span>
+      <h2 class="h2">
+        El presupuesto de una abertura, calculado mientras la medís
+      </h2>
+      <p class="lede about__lede">
+        {SITE.appName} es un software pensado para carpinterías de aluminio.
+        Seleccionas el tipo de abertura, la serie de los perfiles, sus medidas y propiedades, y la app 
+        calcula automáticamente el costo total —sin planillas sueltas
+        ni cálculos a mano.
+      </p>
+
+      <ul class="about__points">
+        <li>
+          <strong>Todas las aberturas.</strong> Corredizas, batientes, paños fijos,
+          puertas y sus combinaciones.
+        </li>
+        <li>
+          <strong>Costos actualizados.</strong> El cálculo usa los precios de perfilería,
+          vidrio y accesorios que vos cargás.
+        </li>
+        <li>
+          <strong>Presupuesto en PDF.</strong> Un documento prolijo, listo para enviarle
+          al cliente por WhatsApp o email.
+        </li>
+      </ul>
+    </div>
+
+    <div class="about__art">
+      <NuevaAbertura />
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(36px, 6vw, 72px);
+    align-items: center;
+  }
+
+  .about__art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .about__lede {
+    margin-top: 20px;
+  }
+
+  .about__points {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .about__points li {
+    padding-left: 22px;
+    position: relative;
+    color: var(--color-ink-soft);
+    font-size: 15px;
+  }
+
+  .about__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+
+  .about__points strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 940px) {
+    .about__row {
+      grid-template-columns: 1fr;
+    }
+    .about__art {
+      margin-top: 4px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .fields-grid,
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
