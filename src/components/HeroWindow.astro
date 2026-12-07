@@ -1,0 +1,351 @@
+---
+// Ilustración animada de la ventana corrediza del Hero (SVG + animación JS).
+---
+
+  <svg
+    class="window-illustration"
+    viewBox="0 0 600 460"
+    role="img"
+    aria-label="Animación de una ventana corrediza de aluminio midiéndose y presupuestándose"
+  >
+    <defs>
+      <!-- Perfil de aluminio: claro arriba, sombra al medio, rebote
+           de luz abajo. Transición suave, sin banda dura. -->
+      <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fbfcfd"></stop>
+        <stop offset="34%" stop-color="#d6dde1"></stop>
+        <stop offset="58%" stop-color="#b3bdc3"></stop>
+        <stop offset="82%" stop-color="#cfd7db"></stop>
+        <stop offset="100%" stop-color="#eef1f3"></stop>
+      </linearGradient>
+
+      <!-- Vidrio: OPACO a propósito. Antes tenía stop-opacity 0.9/0.55
+           y al deslizarse una hoja sobre la otra los dos alfas se
+           multiplicaban, oscureciendo la franja superpuesta durante
+           todo el recorrido. Sin alfa, superponerse no altera el color. -->
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e8eff4"></stop>
+        <stop offset="52%" stop-color="#d7e3ea"></stop>
+        <stop offset="100%" stop-color="#c3d4de"></stop>
+      </linearGradient>
+
+      <!-- Hueco / jamba: lo que queda a la vista cuando la hoja se
+           corre. Sin esto se veía el fondo de la página a través del
+           marco y la ventana abierta parecía un agujero. -->
+      <linearGradient id="reveal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c2cacf"></stop>
+        <stop offset="100%" stop-color="#dfe4e7"></stop>
+      </linearGradient>
+
+      <!-- Sombra de la hoja móvil sobre la fija: da lectura de
+           profundidad sin recurrir a transparencias. -->
+      <filter
+        id="sash-depth"
+        x="-25%"
+        y="-25%"
+        width="150%"
+        height="150%"
+      >
+        <feDropShadow
+          dx="-5"
+          dy="2"
+          stdDeviation="5"
+          flood-color="#14181b"
+          flood-opacity="0.15"></feDropShadow>
+      </filter>
+    </defs>
+
+    <!-- hueco interior (jamba): queda detrás de las dos hojas y se
+         revela cuando la móvil se corre. Coincide con el interior
+         del marco: x 56-460, y 60-348. -->
+    <rect
+      x="56"
+      y="60"
+      width="404"
+      height="288"
+      fill="url(#reveal)"></rect>
+
+    <!-- marco exterior -->
+    <rect
+      x="48"
+      y="52"
+      width="420"
+      height="304"
+      rx="6"
+      fill="none"
+      stroke="url(#alu)"
+      stroke-width="16"></rect>
+
+    <!-- hoja fija (izquierda, no se mueve) -->
+    <g id="sash-fixed">
+      <rect
+        x="66"
+        y="70"
+        width="182"
+        height="270"
+        rx="2"
+        fill="url(#glass)"
+        stroke="url(#alu)"
+        stroke-width="9"></rect>
+      <line
+        x1="80"
+        y1="320"
+        x2="150"
+        y2="250"
+        stroke="#ffffff"
+        stroke-opacity="0.5"
+        stroke-width="6"
+        stroke-linecap="round"></line>
+    </g>
+
+    <!-- hoja móvil (derecha): al abrir se desplaza HACIA la hoja fija
+         (translateX negativo, ver OPEN_OFFSET en el script). Con ese
+         offset queda montada exactamente sobre la hoja fija (66–248)
+         y libera el hueco del lado derecho del marco. -->
+    <g id="sash-mobile" filter="url(#sash-depth)">
+      <rect
+        x="270"
+        y="70"
+        width="182"
+        height="270"
+        rx="2"
+        fill="url(#glass)"
+        stroke="url(#alu)"
+        stroke-width="9"></rect>
+      <line
+        x1="288"
+        y1="320"
+        x2="358"
+        y2="250"
+        stroke="#ffffff"
+        stroke-opacity="0.5"
+        stroke-width="6"
+        stroke-linecap="round"></line>
+    </g>
+
+    <!-- cota de medida horizontal (ancho) -->
+    <g id="dim-line" class="dim-line">
+      <line
+        x1="48"
+        y1="392"
+        x2="48"
+        y2="410"
+        stroke="var(--color-accent)"
+        stroke-width="2"></line>
+      <line
+        x1="468"
+        y1="392"
+        x2="468"
+        y2="410"
+        stroke="var(--color-accent)"
+        stroke-width="2"></line>
+      <line
+        id="dim-line-path"
+        x1="48"
+        y1="401"
+        x2="468"
+        y2="401"
+        stroke="var(--color-accent)"
+        stroke-width="2"></line>
+      <text
+        id="dim-label"
+        x="258"
+        y="431"
+        text-anchor="middle"
+        font-family="var(--font-mono)"
+        font-size="17"
+        fill="var(--color-accent)">120 cm</text
+      >
+    </g>
+
+    <!-- cota de medida vertical (alto) -->
+    <g id="dim-line-v" class="dim-line">
+      <line
+        x1="16"
+        y1="52"
+        x2="32"
+        y2="52"
+        stroke="var(--color-accent)"
+        stroke-width="2"></line>
+      <line
+        x1="16"
+        y1="356"
+        x2="32"
+        y2="356"
+        stroke="var(--color-accent)"
+        stroke-width="2"></line>
+      <line
+        id="dim-line-path-v"
+        x1="24"
+        y1="52"
+        x2="24"
+        y2="356"
+        stroke="var(--color-accent)"
+        stroke-width="2"></line>
+      <text
+        id="dim-label-v"
+        x="8"
+        y="209"
+        text-anchor="middle"
+        font-family="var(--font-mono)"
+        font-size="15"
+        fill="var(--color-accent)"
+        transform="rotate(-90 8 204)">90 cm</text
+      >
+    </g>
+  </svg>
+
+<style>
+  .window-illustration {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 30px 50px rgba(20, 24, 27, 0.14));
+  }
+
+  /* El transform de #sash-mobile lo controla SOLO el script (JS),
+     vía requestAnimationFrame, para mantenerlo sincronizado con la
+     cota, el contador de precio y el chip de PDF. No poner acá una
+     animación CSS sobre #sash-mobile: el transform de CSS pisa el
+     atributo transform que setea el JS y rompe la sincronización. */
+
+  .dim-line {
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+  }
+
+  .dim-line.is-visible {
+    opacity: 1;
+  }
+
+  #dim-line-path {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+  }
+
+  #dim-line-path-v {
+    stroke-dasharray: 304;
+    stroke-dashoffset: 304;
+  }
+
+  #dim-label {
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+  }
+
+  #dim-label.is-visible {
+    opacity: 1;
+  }
+
+  #dim-label-v {
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+  }
+
+  #dim-label-v.is-visible {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const sash = document.getElementById("sash-mobile");
+  const dimGroup = document.getElementById("dim-line");
+  const dimPath = document.getElementById(
+    "dim-line-path",
+  ) as SVGLineElement | null;
+  const dimLabel = document.getElementById("dim-label");
+  const dimGroupV = document.getElementById("dim-line-v");
+  const dimPathV = document.getElementById(
+    "dim-line-path-v",
+  ) as SVGLineElement | null;
+  const dimLabelV = document.getElementById("dim-label-v");
+
+  const CYCLE = 7000; // ms, duración total del loop
+
+  // Distancia que recorre la hoja móvil al abrir. NEGATIVA porque se
+  // desliza hacia la izquierda (hacia la hoja fija), montándose sobre
+  // ella (66–248, mismo rango que la fija) y liberando el hueco del
+  // lado derecho del marco.
+  const OPEN_OFFSET = -204;
+  const H_LINE_LENGTH = 420; // largo de la cota horizontal (ancho)
+  const V_LINE_LENGTH = 304; // largo de la cota vertical (alto)
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  function setStaticFinalState() {
+    sash?.setAttribute("transform", `translate(${OPEN_OFFSET}, 0)`);
+    dimGroup?.classList.add("is-visible");
+    dimPath?.style.setProperty("stroke-dashoffset", "0");
+    dimLabel?.classList.add("is-visible");
+    dimGroupV?.classList.add("is-visible");
+    dimPathV?.style.setProperty("stroke-dashoffset", "0");
+    dimLabelV?.classList.add("is-visible");
+  }
+
+  function ease(t: number) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function clamp01(v: number) {
+    return Math.min(1, Math.max(0, v));
+  }
+
+  function frame(now: number) {
+    const t = (now % CYCLE) / CYCLE; // 0..1 posición en el ciclo
+
+    // Fases del ciclo (fracciones de 0 a 1)
+    const slideOpenStart = 0.08;
+    const slideOpenEnd = 0.32;
+    const slideCloseStart = 0.72;
+    const slideCloseEnd = 0.92;
+
+    // Deslizamiento de la hoja
+    let slideProgress = 0;
+    if (t >= slideOpenStart && t < slideOpenEnd) {
+      slideProgress = ease(
+        clamp01((t - slideOpenStart) / (slideOpenEnd - slideOpenStart)),
+      );
+    } else if (t >= slideOpenEnd && t < slideCloseStart) {
+      slideProgress = 1;
+    } else if (t >= slideCloseStart && t < slideCloseEnd) {
+      slideProgress =
+        1 -
+        ease(
+          clamp01((t - slideCloseStart) / (slideCloseEnd - slideCloseStart)),
+        );
+    }
+    sash?.setAttribute(
+      "transform",
+      `translate(${slideProgress * OPEN_OFFSET}, 0)`,
+    );
+
+    // Cotas de medida (horizontal y vertical), sincronizadas entre sí
+    const dimVisible = t >= slideOpenStart && t < slideCloseEnd;
+    const drawProgress =
+      t < slideOpenStart ? 0 : ease(clamp01((t - slideOpenStart) / 0.18));
+    const labelVisible = t >= slideOpenStart + 0.14 && t < slideCloseEnd;
+
+    dimGroup?.classList.toggle("is-visible", dimVisible);
+    if (dimPath)
+      dimPath.style.strokeDashoffset = String(
+        H_LINE_LENGTH * (1 - clamp01(drawProgress)),
+      );
+    dimLabel?.classList.toggle("is-visible", labelVisible);
+
+    dimGroupV?.classList.toggle("is-visible", dimVisible);
+    if (dimPathV)
+      dimPathV.style.strokeDashoffset = String(
+        V_LINE_LENGTH * (1 - clamp01(drawProgress)),
+      );
+    dimLabelV?.classList.toggle("is-visible", labelVisible);
+
+    requestAnimationFrame(frame);
+  }
+
+  if (reduceMotion) {
+    setStaticFinalState();
+  } else {
+    requestAnimationFrame(frame);
+  }
+</script>

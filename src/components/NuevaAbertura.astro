@@ -1,5 +1,16 @@
 ---
-// Componente NuevaAbertura.astro
+// Maqueta de la pantalla "Nueva abertura" de la app (usada en About).
+const selectores = [
+  { titulo: "Color", resumen: "Blanco", label: "Color de aluminio", valor: "Blanco" },
+  { titulo: "Vidrio", resumen: "Vidrio templado 4mm", label: "Tipo de Vidrio", valor: "Vidrio templado 4mm" },
+  { titulo: "Cortina", resumen: "Sin Cortina Seleccionada", label: "Tipo de Cortina", valor: "Seleccionar..." },
+];
+
+const adicionales = [
+  { titulo: "Mosquitero", activo: "Incluido", inactivo: "No incluido" },
+  { titulo: "Tapa junta", activo: "Incluida", inactivo: "No incluida" },
+  { titulo: "Marco 45°", activo: "Marco 45°", inactivo: "Marco común" },
+];
 ---
 
 <div class="mockup-wrapper">
@@ -54,95 +65,28 @@
           </div>
         </section>
 
-        <!-- Sección Color -->
-        <section class="card-section expanded">
-          <div class="section-header">
-            <span class="section-title">Color</span>
-            <span class="section-summary">Blanco</span>
-          </div>
-          <div class="section-content">
-            <div class="selector-field">
-              <label class="input-label">Color de aluminio</label>
-              <div class="selector-wrapper">
-                <span>Blanco</span>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M7 10l5 5 5-5"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"></path>
-                </svg>
+        <!-- Secciones con selector: Color, Vidrio, Cortina -->
+        {
+          selectores.map((s) => (
+            <section class="card-section expanded">
+              <div class="section-header">
+                <span class="section-title">{s.titulo}</span>
+                <span class="section-summary">{s.resumen}</span>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Sección Vidrio -->
-        <section class="card-section expanded">
-          <div class="section-header">
-            <span class="section-title">Vidrio</span>
-            <span class="section-summary">Vidrio templado 4mm</span>
-          </div>
-          <div class="section-content">
-            <div class="selector-field">
-              <label class="input-label">Tipo de Vidrio</label>
-              <div class="selector-wrapper">
-                <span>Vidrio templado 4mm</span>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M7 10l5 5 5-5"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"></path>
-                </svg>
+              <div class="section-content">
+                <div class="selector-field">
+                  <label class="input-label">{s.label}</label>
+                  <div class="selector-wrapper">
+                    <span>{s.valor}</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Sección Cortina -->
-        <section class="card-section expanded">
-          <div class="section-header">
-            <span class="section-title">Cortina</span>
-            <span class="section-summary">Sin Cortina Seleccionada</span>
-          </div>
-          <div class="section-content">
-            <div class="selector-field">
-              <label class="input-label">Tipo de Cortina</label>
-              <div class="selector-wrapper">
-                <span>Seleccionar...</span>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M7 10l5 5 5-5"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"></path>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </section>
+            </section>
+          ))
+        }
 
         <!-- Sección Adicionales -->
         <section class="card-section expanded adicionales-section">
@@ -153,59 +97,25 @@
             >
           </div>
           <div class="section-content">
-            <!-- Opción Mosquitero -->
-            <div class="additional-option" data-title="Mosquitero">
-              <div class="option-text">
-                <span class="option-title">Mosquitero</span>
-                <span
-                  class="option-subtitle"
-                  data-active-text="Incluido"
-                  data-inactive-text="No incluido">Incluido</span
-                >
-              </div>
-              <label class="switch">
-                <input type="checkbox" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-
-            <hr class="option-divider" />
-
-            <!-- Opción Tapa junta -->
-            <div class="additional-option" data-title="Tapa junta">
-              <div class="option-text">
-                <span class="option-title">Tapa junta</span>
-                <span
-                  class="option-subtitle"
-                  data-active-text="Incluida"
-                  data-inactive-text="No incluida">Incluida</span
-                >
-              </div>
-              <label class="switch">
-                <input type="checkbox" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-
-            <hr class="option-divider" />
-
-            <!-- Opción Marco 45° -->
-            <div class="additional-option" data-title="Marco 45°">
-              <div class="option-text">
-                <span class="option-title">Marco 45°</span>
-                <span
-                  class="option-subtitle"
-                  data-active-text="Marco 45°"
-                  data-inactive-text="Marco común">Marco 45°</span
-                >
-              </div>
-              <label class="switch">
-                <input type="checkbox" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-
-            <hr class="option-divider" />
+            {
+              adicionales.map((o) => (
+                <>
+                  <div class="additional-option" data-title={o.titulo}>
+                    <div class="option-text">
+                      <span class="option-title">{o.titulo}</span>
+                      <span class="option-subtitle" data-active-text={o.activo} data-inactive-text={o.inactivo}>
+                        {o.activo}
+                      </span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                  <hr class="option-divider" />
+                </>
+              ))
+            }
 
             <!-- Botón de accesorios opcionales (si llevaAccesorios = true) -->
             <button class="btn-accessories">Accesorios opcionales</button>
