@@ -7,30 +7,27 @@ import NuevaAbertura from "./NuevaAbertura.astro";
   <div class="container about__row">
     <div class="about__copy">
       <span class="eyebrow">Qué es {SITE.appName}</span>
-      <h2 class="h2">
-        El presupuesto de una abertura, calculado mientras la medís
-      </h2>
+      <h2 class="h2">Lo que hacías a mano, resuelto mientras medís</h2>
       <p class="lede about__lede">
-        {SITE.appName} es un software pensado para carpinterías de aluminio.
-        Seleccionás el tipo de abertura, la serie de los perfiles, sus medidas
-        y propiedades, y la app calcula automáticamente el costo total —sin
-        planillas sueltas ni cálculos a mano.
+        Calcular los costos para cada ventana o puerta es lo más lento del
+        oficio. {SITE.appName} lo hace por vos, en obra o en el taller, desde el
+        celular o la computadora.
       </p>
 
-      <ul class="about__points">
+      <!-- <ul class="about__points">
         <li>
-          <strong>Todas las aberturas.</strong> Corredizas, batientes, paños
-          fijos, puertas y sus combinaciones.
+          <strong>Cortes y cantidades.</strong> El detalle de materiales de
+          cada abertura: perfiles, vidrios y accesorios.
         </li>
         <li>
-          <strong>Costos actualizados.</strong> El cálculo usa los precios de
-          perfilería, vidrio y accesorios que vos cargás.
+          <strong>Tus precios, tu catálogo.</strong> Cargás tus perfiles,
+          accesorios y vidrios con los precios con los que trabajás.
         </li>
         <li>
-          <strong>Presupuesto en PDF.</strong> Un documento prolijo, listo
-          para enviarle al cliente por WhatsApp o email.
+          <strong>Presupuestos sin errores.</strong> Varias aberturas por
+          cliente, guardadas y listas para mandar en PDF.
         </li>
-      </ul>
+      </ul> -->
     </div>
 
     <div class="about__art">
@@ -45,6 +42,10 @@ import NuevaAbertura from "./NuevaAbertura.astro";
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: clamp(36px, 6vw, 72px);
     align-items: center;
+  }
+
+  .about__row > * {
+    min-width: 0;
   }
 
   .about__art {
@@ -81,7 +82,7 @@ import NuevaAbertura from "./NuevaAbertura.astro";
     width: 8px;
     height: 8px;
     border-radius: 2px;
-    background: var(--color-accent);
+    background: var(--color-action);
   }
 
   .about__points strong {
@@ -91,10 +92,12 @@ import NuevaAbertura from "./NuevaAbertura.astro";
 
   @media (max-width: 940px) {
     .about__row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
+    /* En celulares y tablets la maqueta de la app no entra bien y el
+       video de «Cómo funciona» ya muestra la app real: se oculta. */
     .about__art {
-      margin-top: 4px;
+      display: none;
     }
   }
 </style>

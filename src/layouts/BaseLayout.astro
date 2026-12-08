@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title = `${SITE.appName} — Presupuestos de aberturas de aluminio`,
-  description = "Software para carpinterías de aluminio: calculá costos de cualquier abertura y generá el presupuesto en PDF en minutos.",
+  description = "App para carpinteros de aluminio: configurá la abertura, calculá cortes, vidrios, accesorios y precio, y mandá el presupuesto en PDF. Para Android y Windows.",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -27,7 +27,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
 
     <link rel="canonical" href={canonical} />
 
-    <meta name="theme-color" content="#0e1116" />
+    <meta name="theme-color" content="#1E3A8A" />
     <meta name="author" content={SITE.appName} />
 
     <!-- Open Graph -->
@@ -48,7 +48,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>

@@ -25,7 +25,20 @@ export const SITE = {
   },
 
   email: "pinodev.uy@gmail.com",
+
+  // Descargas: repo PÚBLICO que solo contiene los releases (el código queda privado).
+  // Los archivos de cada release tienen que llamarse SIEMPRE igual (sin versión),
+  // así el enlace «latest/download» baja la última versión sin tocar la web.
+  releasesRepo: "Pino3001/Carpintelab-releases",
+  downloads: {
+    android: "Carpintelab.apk",
+    windows: "Carpintelab.msi",
+  },
 };
+
+export function downloadLink(file: string) {
+  return `https://github.com/${SITE.releasesRepo}/releases/latest/download/${file}`;
+}
 
 export function waLink(message: string) {
   const encoded = encodeURIComponent(message);

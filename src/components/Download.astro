@@ -1,0 +1,219 @@
+---
+import { SITE, downloadLink } from "../config";
+
+// Versión y tamaño del último release, leídos al compilar la web.
+// Si el repo no responde, la sección funciona igual (sin esos datos).
+type Asset = { name: string; size: number };
+let version = "";
+let assets: Asset[] = [];
+try {
+  const res = await fetch(
+    `https://api.github.com/repos/${SITE.releasesRepo}/releases/latest`,
+    { headers: { Accept: "application/vnd.github+json" } },
+  );
+  if (res.ok) {
+    const data = await res.json();
+    version = String(data.tag_name ?? "").replace(/^v/, "");
+    assets = data.assets ?? [];
+  }
+} catch {
+  // Sin red al compilar: se muestran los botones sin versión ni tamaño.
+}
+
+const sizeOf = (file: string) => {
+  const a = assets.find((x) => x.name === file);
+  return a ? `${Math.round(a.size / 1_000_000)} MB` : "";
+};
+
+const platforms = [
+  {
+    id: "android",
+    name: "Android",
+    detail: "Teléfono y tablet",
+    file: SITE.downloads.android,
+    button: "Descargar para Android",
+    steps: [
+      "Tocá el botón y esperá a que termine la descarga.",
+      "Abrí el archivo desde las notificaciones o la carpeta Descargas.",
+      "Si el teléfono lo pide, permití «instalar apps de este origen» y tocá Instalar.",
+    ],
+  },
+  {
+    id: "windows",
+    name: "Windows",
+    detail: "Computadora del taller",
+    file: SITE.downloads.windows,
+    button: "Descargar para Windows",
+    steps: [
+      "Hacé clic en el botón y esperá a que termine la descarga.",
+      "Abrí el instalador y seguí los pasos.",
+      "Si Windows muestra un aviso azul, tocá «Más información» y después «Ejecutar de todas formas».",
+    ],
+  },
+];
+---
+
+<section class="download section section--divided" id="descargar" data-repo={SITE.releasesRepo}>
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Descargar</span>
+      <h2 class="h2">Instalá {SITE.appName} en tus equipos</h2>
+      <p class="lede download__lede">
+        Bajala gratis en el celular y en la computadora. Con tu cuenta ves los
+        mismos presupuestos en todos lados.
+      </p>
+    </div>
+
+    <div class="download__grid">
+      {platforms.map((p) => {
+        const size = sizeOf(p.file);
+        return (
+          <article class="download-card">
+            <div class="download-card__head">
+              <div class="download-card__icon" aria-hidden="true">
+                {p.id === "android" ? (
+                  <svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+                    <rect x="11" y="4" width="18" height="32" rx="3" />
+                    <path d="M17 31h6" stroke-linecap="round" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+                    <rect x="4" y="7" width="32" height="21" rx="2" />
+                    <path d="M14 34h12M20 28v6" stroke-linecap="round" />
+                  </svg>
+                )}
+              </div>
+              <div>
+                <h3 class="h3">{p.name}</h3>
+                <p class="download-card__detail">{p.detail}</p>
+              </div>
+            </div>
+
+            <a class="btn btn-primary download-card__btn" href={downloadLink(p.file)} download>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+              </svg>
+              {p.button}
+            </a>
+            <p class="download-card__meta" data-meta={p.file} hidden={!(version || size)}>
+              {[version && `Versión ${version}`, size].filter(Boolean).join(" · ")}
+            </p>
+
+            <ol class="download-card__steps">
+              {p.steps.map((step) => <li>{step}</li>)}
+            </ol>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Al abrir la página se vuelve a consultar el último release, así la versión y el tamaño
+  // quedan al día sin recompilar la web. Si GitHub no responde, queda lo del build.
+  const section = document.querySelector<HTMLElement>("#descargar[data-repo]");
+  if (section) {
+    fetch(`https://api.github.com/repos/${section.dataset.repo}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json" },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        const version = String(data.tag_name ?? "").replace(/^v/, "");
+        const assets: { name: string; size: number }[] = data.assets ?? [];
+        section.querySelectorAll<HTMLElement>("[data-meta]").forEach((el) => {
+          const asset = assets.find((a) => a.name === el.dataset.meta);
+          const size = asset ? `${Math.round(asset.size / 1_000_000)} MB` : "";
+          const text = [version && `Versión ${version}`, size].filter(Boolean).join(" · ");
+          if (text) {
+            el.textContent = text;
+            el.hidden = false;
+          }
+        });
+      })
+      .catch(() => {});
+  }
+</script>
+
+<style>
+  .download__lede {
+    margin-top: 16px;
+  }
+
+  .download__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  .download-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    padding: clamp(22px, 3vw, 32px);
+  }
+
+  .download-card__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .download-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .download-card__detail {
+    font-size: 14px;
+    color: var(--color-ink-faint);
+  }
+
+  .download-card__btn {
+    margin-top: 24px;
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .download-card__meta {
+    margin-top: 10px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--color-ink-faint);
+  }
+
+  .download-card__steps {
+    margin: 22px 0 0;
+    padding: 18px 0 0 20px;
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14.5px;
+    color: var(--color-ink-soft);
+  }
+
+  .download-card__steps li::marker {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    .download__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

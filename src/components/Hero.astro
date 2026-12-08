@@ -7,15 +7,12 @@ import HeroWindow from "./HeroWindow.astro";
 <section class="hero section section--first" id="top">
   <div class="container hero__row">
     <div class="hero__copy" data-reveal>
-      <span class="eyebrow">Software para carpinterías de aluminio</span>
-      <h1 class="h1">
-        Presupuestá aberturas de aluminio<br class="hero__br" /> sin realizar ningún
-        cálculo
-      </h1>
+      <span class="eyebrow eyebrow--dark">App para carpinteros de aluminio</span>
+      <h1 class="h1">Presupuestá aberturas de aluminio en minutos</h1>
       <p class="lede hero__lede">
-        {SITE.appName} calcula el costo de cualquier abertura —corrediza, batiente,
-        paño fijo o puerta— y te entrega el presupuesto en PDF, listo para enviar
-        al cliente.
+        Configurá la abertura y {SITE.appName} saca los cortes de perfiles,
+        los vidrios, los accesorios y el precio final. Te queda el presupuesto
+        listo en PDF para mandarle al cliente.
       </p>
 
       <div class="hero__ctas">
@@ -28,15 +25,13 @@ import HeroWindow from "./HeroWindow.astro";
           <WhatsAppIcon size={18} />
           Pedir prueba gratis
         </a>
-        <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+        <a class="btn btn-ghost-invert" href="#descargar">Descargar la app</a>
       </div>
 
-      <ul class="hero__tags" aria-label="Tipos de aberturas soportadas">
-        <li>Corredizas</li>
-        <li>Batientes</li>
-        <li>Paños fijos</li>
-        <li>Puertas</li>
-        <li>Y más</li>
+      <ul class="hero__facts" aria-label="Datos de la app">
+        <li><strong>11</strong> tipos de abertura</li>
+        <li><strong>PDF</strong> con tu logo</li>
+        <li><strong>Android</strong> y Windows</li>
       </ul>
     </div>
 
@@ -49,52 +44,27 @@ import HeroWindow from "./HeroWindow.astro";
 </section>
 
 <style>
+  /* Portada en azul marino, como la barra superior de la app. */
   .hero {
-    position: relative;
+    background: var(--color-accent);
+    color: var(--color-dark-ink);
+    padding-bottom: clamp(56px, 8vw, 96px);
   }
 
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      60% 50% at 82% 20%,
-      color-mix(in srgb, var(--color-accent) 10%, transparent),
-      transparent 70%
-    );
-    pointer-events: none;
-    z-index: 0;
+  .hero h1 {
+    color: var(--color-dark-ink);
+    margin-top: 4px;
   }
 
-  /* Fade-out sutil del fondo hacia la base, para que la transición
-     a la siguiente sección no se sienta abrupta. */
-  .hero::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 80px;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      var(--color-bg)
-    );
-    pointer-events: none;
-    z-index: 0;
+  .hero .lede {
+    color: var(--color-dark-ink-soft);
   }
 
   .hero__row {
-    position: relative;
-    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     gap: clamp(32px, 6vw, 64px);
     align-items: center;
-  }
-
-  .hero__copy h1 {
-    margin-top: 4px;
   }
 
   .hero__lede {
@@ -109,73 +79,39 @@ import HeroWindow from "./HeroWindow.astro";
     margin-top: 32px;
   }
 
-  .hero__tags {
+  .hero__facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 30px;
+    gap: 10px 28px;
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-dark-line);
+    font-size: 14px;
+    color: var(--color-dark-ink-soft);
   }
 
-  .hero__tags li {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.03em;
-    color: var(--color-ink-soft);
-    background: var(--color-bg-alt);
-    border: 1px solid var(--color-line);
-    padding: 7px 14px;
-    border-radius: var(--radius-pill);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  .hero__facts strong {
+    color: var(--color-dark-ink);
+    font-weight: 700;
   }
 
-  .hero__tags li::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    flex-shrink: 0;
-  }
-
-  .hero__art {
-    position: relative;
-  }
-
-  /* Textura de papel milimetrado, muy sutil, detrás de la ilustración.
-     Fácil de sacar: borrar este bloque .hero__art::before completo. */
-  .hero__art::before {
-    content: "";
-    position: absolute;
-    inset: -24px;
-    z-index: -1;
-    border-radius: var(--radius-lg);
-    background-image:
-      repeating-linear-gradient(0deg, var(--color-line) 0 1px, transparent 1px 40px),
-      repeating-linear-gradient(90deg, var(--color-line) 0 1px, transparent 1px 40px);
-    opacity: 0.35;
-  }
-
+  /* La ilustración va en una tarjeta blanca redondeada, como las de la app. */
   .hero__art-inner {
-    position: relative;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: clamp(14px, 2.5vw, 24px);
+    box-shadow: var(--shadow-lg);
   }
 
   @media (max-width: 940px) {
     .hero__row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .hero__art {
-      max-width: 480px;
+      max-width: 520px;
       margin-inline: auto;
       margin-top: 12px;
       width: 100%;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .hero__br {
-      display: none;
     }
   }
 </style>

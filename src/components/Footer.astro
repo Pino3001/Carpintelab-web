@@ -8,15 +8,16 @@ import logoSvg from "../assets/carpintelabBlanco.svg?url";
   <div class="container footer__row">
     <a href="#top" class="footer__brand">
       <span aria-hidden="true">
-        <img src={logoSvg} alt="Logo" width="90" height="90" />
+        <img src={logoSvg} alt="" width="90" height="90" />
       </span>
       {SITE.appName}
     </a>
 
     <nav class="footer__nav" aria-label="Enlaces del pie de página">
-      <a href="#producto">Producto</a>
-      <a href="#beneficios">Beneficios</a>
       <a href="#como-funciona">Cómo funciona</a>
+      <a href="#aberturas">Aberturas</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#descargar">Descargar</a>
       <a href="#contacto">Contacto</a>
       <a
         href={waLink(SITE.whatsappMessages.contact)}
@@ -27,7 +28,7 @@ import logoSvg from "../assets/carpintelabBlanco.svg?url";
     </nav>
 
     <p class="footer__copy">
-      © {year} {SITE.appName}. Todos los derechos reservados.
+      © {year} {SITE.appName} · Presupuestos de aberturas de aluminio
     </p>
   </div>
 </footer>

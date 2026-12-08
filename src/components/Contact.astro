@@ -9,8 +9,8 @@ import { SITE, waLink } from "../config";
       <span class="eyebrow">Empezar</span>
       <h2 class="h2 contact__title">Pedí tu prueba gratuita por WhatsApp</h2>
       <p class="lede contact__lede">
-        Calculá la abertura, generás el PDF y se lo enviás al cliente. Todo
-        desde la app, sin pasos extra y sin compromiso durante la prueba.
+        Escribinos y te ayudamos a instalar {SITE.appName} y a dejarla lista
+        con tus propias aberturas y tus precios, sin compromiso.
       </p>
 
       <a class="btn btn-primary contact__cta" href={waLink(SITE.whatsappMessages.trial)} target="_blank" rel="noopener">
@@ -19,7 +19,7 @@ import { SITE, waLink } from "../config";
       </a>
 
       <ul class="contact__reasons">
-        <li>La app se adapta a tus precios y a tu catálogo</li>
+        <li>Android (teléfono y tablet) y Windows</li>
         <li>Te ayudamos a cargar tus primeros perfiles y vidrios</li>
         <li>Sin compromiso durante la prueba</li>
       </ul>
@@ -45,7 +45,7 @@ import { SITE, waLink } from "../config";
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
-    height: 4px;
+    height: 6px;
     background: var(--color-accent);
   }
 
@@ -90,6 +90,6 @@ import { SITE, waLink } from "../config";
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-action);
   }
 </style>

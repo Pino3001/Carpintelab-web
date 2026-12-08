@@ -1,79 +1,72 @@
-/* ============================================================
-   DESIGN TOKENS
-   Este es el único lugar que necesitás tocar para cambiar el
-   tema/colores de toda la web.
-   ============================================================ */
+/* Paleta y tokens según documents/guia-web.md (misma identidad que la app). */
 :root {
-  /* Soporte nativo del navegador: scrollbar y form controls oscuros
-     cuando el usuario tenga el SO en modo oscuro. */
   color-scheme: light;
 
-  /* --- Backgrounds (escala de grises "aluminio") ---
-     bg y bg-alt estaban a ~5% de luminosidad de distancia: la
-     alternancia entre secciones era técnicamente correcta pero
-     invisible. Subimos bg y bajamos bg-alt para abrir la brecha
-     sin salirnos de la escala aluminio. */
-  --color-bg: #f4f6f7;            /* fondo general, plateado claro (aluminio) */
-  --color-bg-alt: #dde1e5;        /* paneles / secciones alternadas — contraste claro con --color-bg */
-  --color-bg-deep: #cdd3d8;       /* rellenos técnicos, beats de tabla */
+  /* --- Fondos --- */
+  --color-bg: #EBEDEF;            /* fondo general de las pantallas */
+  --color-bg-alt: #F7F8F9;        /* secciones alternadas, un punto más claro */
+  --color-bg-deep: #DCE0E4;       /* rellenos técnicos */
 
-  /* --- Surfaces --- */
-  --color-surface: #ffffff;       /* tarjetas */
-  --color-surface-raised: #ffffff; /* tarjetas con sombra (alias semántico) */
+  /* --- Superficies --- */
+  --color-surface: #FFFFFF;       /* tarjetas, modales, campos */
+  --color-surface-raised: #FFFFFF;
 
-  /* --- Texto --- */
-  --color-ink: #14181b;           /* texto principal, grafito */
-  --color-ink-soft: #4c5459;      /* texto secundario */
-  --color-ink-faint: #8a9096;     /* texto terciario / captions */
+  /* --- Texto (gris pizarra) --- */
+  --color-ink: #334155;           /* texto principal */
+  --color-ink-soft: #475569;      /* texto secundario */
+  --color-ink-faint: #64748B;     /* captions */
+  --color-heading: #1E3A8A;       /* títulos en azul de marca */
 
   /* --- Líneas --- */
-  --color-line: #c9d0d4;          /* separadores, bordes finos */
-  --color-line-strong: #aab3b8;   /* bordes hover / focus */
+  --color-line: #D5DAE0;
+  --color-line-strong: #B4BCC6;
 
-  /* --- Accent (azul "plano técnico") ---
-     Todo lo derivado del accent se calcula con color-mix, así si
-     cambiás --color-accent, los tintes y hovers se recalculan solos. */
-  --color-accent: #1E3A8A;        /* azul principal */
-  --color-accent-hover: #16296B;  /* hover, presión */
-  --color-accent-ink: #ffffff;    /* texto/borde sobre accent */
-  --color-accent-tint: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg));
-  --color-accent-tint-strong: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg));
+  /* --- Marca: azul marino --- */
+  --color-accent: #1E3A8A;
+  --color-accent-hover: #172E6E;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 9%, #FFFFFF);
+  --color-accent-tint-strong: color-mix(in srgb, var(--color-accent) 20%, #FFFFFF);
 
-  /* --- Dark (fondos oscuros — secciones tipo DesktopApp / Footer) ---
-     Grafito casi negro, NO el azul. Así el azul se ve como acento
-     sobre el fondo oscuro, en vez de desaparecer contra él. */
-  --color-dark: #0e1116;
-  --color-dark-surface: #1a1f25;
-  --color-dark-surface-raised: #232a31;
-  --color-dark-line: #2c343c;
-  --color-dark-ink: #eef0f1;
-  --color-dark-ink-soft: #a7aeb3;
-  --color-dark-ink-faint: #6b7379;
-  --color-dark-accent: #6fb6de;    /* azul más claro, legible sobre dark */
-  --color-dark-accent-tint: color-mix(in srgb, var(--color-dark-accent) 18%, var(--color-dark));
+  /* --- Acción principal: verde esmeralda --- */
+  --color-action: #10B981;
+  --color-action-hover: #0E9F6E;
+  --color-action-ink: #FFFFFF;
 
-  /* --- WhatsApp (verde, SOLO UI de WhatsApp) --- */
-  --color-whatsapp: #0adf98;
-  --color-whatsapp-ink: #128c46;
-  --color-whatsapp-hover: #0ac884;
-  --color-whatsapp-text: #08381f;
+  /* --- Fondos de marca (portada, pie): azul marino --- */
+  --color-dark: #1E3A8A;
+  --color-dark-surface: #234296;
+  --color-dark-surface-raised: #2A4BA3;
+  --color-dark-line: color-mix(in srgb, #FFFFFF 18%, transparent);
+  --color-dark-ink: #FFFFFF;
+  --color-dark-ink-soft: color-mix(in srgb, #FFFFFF 78%, transparent);
+  --color-dark-ink-faint: color-mix(in srgb, #FFFFFF 58%, transparent);
+  --color-dark-accent: #FFFFFF;
+  --color-dark-accent-tint: color-mix(in srgb, #FFFFFF 12%, transparent);
 
-  /* --- Tipografía --- */
-  --font-display: "Space Grotesk", "Arial Narrow", sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  /* Alias heredados: el CTA de WhatsApp usa el verde de acción. */
+  --color-whatsapp: var(--color-action);
+  --color-whatsapp-ink: var(--color-action-hover);
+  --color-whatsapp-hover: var(--color-action-hover);
+  --color-whatsapp-text: var(--color-action-ink);
+
+  /* --- Tipografía: Inter (equivalente web de Roboto/Material) --- */
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Roboto Mono", "SFMono-Regular", Menlo, monospace;
 
   /* --- Layout --- */
   --container-w: 1180px;
-  --radius-sm: 6px;
+  --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-field: 14px;
+  --radius-lg: 24px;
   --radius-pill: 100px;
 
-  /* --- Sombras --- */
-  --shadow-sm: 0 1px 2px rgba(20, 24, 27, 0.06), 0 1px 1px rgba(20, 24, 27, 0.04);
-  --shadow-md: 0 8px 24px rgba(20, 24, 27, 0.08), 0 2px 8px rgba(20, 24, 27, 0.05);
-  --shadow-lg: 0 24px 60px rgba(20, 24, 27, 0.16);
+  /* --- Sombras suaves --- */
+  --shadow-sm: 0 1px 2px rgba(51, 65, 85, 0.06), 0 1px 1px rgba(51, 65, 85, 0.04);
+  --shadow-md: 0 6px 20px rgba(51, 65, 85, 0.08), 0 2px 6px rgba(51, 65, 85, 0.05);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
   --shadow-accent: 0 8px 24px color-mix(in srgb, var(--color-accent) 30%, transparent);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -89,6 +82,7 @@
 }
 
 html {
+  overflow-x: clip; /* nada puede generar scroll lateral en celulares */
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -112,8 +106,8 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -142,9 +136,10 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-heading);
 }
 
 p {
@@ -318,11 +313,10 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--color-accent);
   background: var(--color-accent-tint);
   border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
@@ -338,7 +332,6 @@ ul {
   border-radius: 50%;
   background: var(--color-accent);
   flex-shrink: 0;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
 
 /* Variante para secciones oscuras (footer, paneles dark, etc.) */
@@ -350,23 +343,25 @@ ul {
 
 .eyebrow--dark::before {
   background: var(--color-dark-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-dark-accent) 22%, transparent);
 }
 
 .h1 {
-  font-size: clamp(2.4rem, 5vw, 3.9rem);
+  font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+  letter-spacing: -0.025em;
 }
 
 .h2 {
-  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
 }
 
 .h3 {
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-size: clamp(1.08rem, 1.4vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .lede {
-  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
   color: var(--color-ink-soft);
   line-height: 1.5;
 }
@@ -384,7 +379,7 @@ ul {
   justify-content: center;
   gap: 10px;
   padding: 14px 26px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 15.5px;
@@ -400,47 +395,49 @@ ul {
   transform: translateY(1px);
 }
 
+/* Acción principal: verde esmeralda con texto blanco (como «Ingresar» en la app). */
 .btn-primary {
-  background: var(--color-whatsapp);
-  color: var(--color-whatsapp-text);
+  background: var(--color-action);
+  color: var(--color-action-ink);
   box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
-  background: var(--color-whatsapp-hover);
-  color: var(--color-whatsapp-text);
+  background: var(--color-action-hover);
+  color: var(--color-action-ink);
   box-shadow: var(--shadow-md);
 }
 
-.btn-dark {
-  background: var(--color-ink);
-  color: var(--color-bg);
+/* Botón lleno de marca: azul marino. */
+.btn-brand {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
-.btn-dark:hover {
-  background: #000;
+.btn-brand:hover {
+  background: var(--color-accent-hover);
 }
 
+/* Secundario contorneado. */
 .btn-ghost {
   background: transparent;
-  border-color: var(--color-line-strong);
-  color: var(--color-ink);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .btn-ghost:hover {
-  border-color: var(--color-ink);
-  background: var(--color-surface);
+  background: var(--color-accent-tint);
 }
 
 .btn-ghost-invert {
   background: transparent;
-  border-color: var(--color-dark-line);
+  border-color: color-mix(in srgb, #FFFFFF 55%, transparent);
   color: var(--color-dark-ink);
 }
 
 .btn-ghost-invert:hover {
-  border-color: var(--color-dark-ink-soft);
-  background: var(--color-dark-surface);
+  border-color: #FFFFFF;
+  background: var(--color-dark-accent-tint);
 }
 
 .btn-sm {

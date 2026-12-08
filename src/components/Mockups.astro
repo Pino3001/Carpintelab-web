@@ -3,7 +3,7 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
 import PDFmockup from "./PDFmockup.astro";
 ---
 
-<section class="mockups section section--divided">
+<section class="mockups section section--divided section--alt" id="presupuesto">
   <div class="container">
     <div class="mockups__grid">
       <div class="mockups__copy">
@@ -11,9 +11,9 @@ import PDFmockup from "./PDFmockup.astro";
           <span class="eyebrow">La app en la práctica</span>
           <h2 class="h2">Cada presupuesto, ordenado y a un clic</h2>
           <p class="lede mockups__lede">
-            Una vez hecho el cálculo, generás un PDF prolijo y profesional
-            con el desglose de todos los materiales y costos, listo para
-            enviar al cliente por WhatsApp o email.
+            Con el cálculo hecho, exportás un PDF prolijo con el detalle de
+            cada abertura y el precio final, listo para mandar al cliente
+            por WhatsApp o email.
           </p>
         </div>
 
@@ -56,7 +56,11 @@ import PDFmockup from "./PDFmockup.astro";
 
       <div class="mockups__art">
         <div class="mockups__pdf-frame">
-          <PDFmockup />
+          <div class="mockups__pdf-scale" data-pdf-scale>
+            <div class="mockups__pdf-page">
+              <PDFmockup />
+            </div>
+          </div>
 
           <div class="mockups__badges">
             <span class="mockups-badge mockups-badge--tl">
@@ -93,7 +97,7 @@ import PDFmockup from "./PDFmockup.astro";
               <span class="mockups-badge__icon" aria-hidden="true">
                 <WhatsAppIcon size={16} />
               </span>
-              Envío directo por WhatsApp
+              Listo para mandar por WhatsApp
             </span>
           </div>
         </div>
@@ -149,11 +153,50 @@ import PDFmockup from "./PDFmockup.astro";
     font-weight: 600;
   }
 
+  .mockups__grid > * {
+    min-width: 0;
+  }
+
   .mockups__art {
     width: 100%;
     padding-block: 24px;
   }
+
+  /* El PDF se dibuja siempre a ancho de hoja (680 px) y se achica entero
+     con zoom para que entre en pantallas chicas, sin estirarse ni
+     reacomodar el texto. El zoom lo calcula el script de abajo. */
+  .mockups__pdf-scale {
+    width: 100%;
+  }
+
+  .mockups__pdf-page {
+    width: 680px;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 940px) {
+    .mockups__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mockups__art {
+      padding-block: 0;
+    }
+  }
 </style>
+
+<script>
+  const PAGE_W = 680;
+  document.querySelectorAll<HTMLElement>("[data-pdf-scale]").forEach((box) => {
+    const page = box.firstElementChild as HTMLElement | null;
+    if (!page) return;
+    const fit = () => {
+      const scale = Math.min(1, box.clientWidth / PAGE_W);
+      page.style.zoom = String(scale);
+    };
+    new ResizeObserver(fit).observe(box);
+    fit();
+  });
+</script>
 
 <style is:global>
   /* === Estilos GLOBALES de los badges flotantes ===
@@ -244,38 +287,11 @@ import PDFmockup from "./PDFmockup.astro";
      de los badges, así que dejan de flotar y pasan a ser una fila de
      chips debajo del PDF. Resuelve de raíz el recorte y el solape, y
      de paso el PDF queda despejado justo donde la pantalla es chica. */
+  /* Por debajo de 1024px los badges no entran al costado del PDF:
+     se ocultan y el documento queda solo. */
   @media (max-width: 1024px) {
-    .mockups__pdf-frame {
-      display: flex;
-      flex-direction: column;
-      /* align-items por defecto (stretch): el PDF debe seguir ocupando
-         todo el ancho. Centrar acá lo encogía al ancho de su contenido. */
-      gap: 18px;
-    }
-
     .mockups__badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .mockups-badge {
-      position: static;
-      box-shadow: var(--shadow-sm);
-      white-space: normal;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .mockups-badge {
-      font-size: 11px;
-      padding: 6px 10px 6px 6px;
-      gap: 8px;
-    }
-    .mockups-badge__icon {
-      width: 22px;
-      height: 22px;
+      display: none;
     }
   }
 </style>

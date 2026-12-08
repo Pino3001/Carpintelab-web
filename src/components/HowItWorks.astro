@@ -1,19 +1,24 @@
 ---
 const steps = [
   {
-    n: "01",
-    title: "Cargás la abertura",
-    text: "Elegís el tipo —corrediza, batiente, paño fijo o puerta— y la serie de la abertura, cargás ancho, alto, vidrio, color y las demás propiedades de la abertura.",
+    n: "1",
+    title: "Configurá la abertura",
+    text: "Tipo, línea de perfiles, medidas, vidrio, color y accesorios.",
   },
   {
-    n: "02",
-    title: "La app calcula",
-    text: "Peso de los perfiles, costo del vidrio, accesorios y demás, usando los precios que vos mismo cargaste en el sistema.",
+    n: "2",
+    title: "Calculá",
+    text: "La app saca los cortes de perfiles, los vidrios, los accesorios y el precio final con tus precios.",
   },
   {
-    n: "03",
-    title: "Generás el PDF",
-    text: "El presupuesto queda listo como documento pdf, para enviarlo por WhatsApp o email sin retocar nada.",
+    n: "3",
+    title: "Guardá el presupuesto",
+    text: "Con los datos del cliente y todas las aberturas que necesites en un mismo presupuesto.",
+  },
+  {
+    n: "4",
+    title: "Exportá a PDF",
+    text: "Con el logo y los datos de tu empresa, listo para mandar por WhatsApp o email.",
   },
 ];
 
@@ -28,17 +33,20 @@ const webmUrl = `${videoBase}/f_webm,q_auto/${CLOUDINARY_VIDEO_ID}.webm`;
 const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
 ---
 
-<section class="how section section--divided section--alt" id="como-funciona">
+<section class="how section section--divided" id="como-funciona">
   <div class="container how__row">
     <div class="section-head">
       <span class="eyebrow">Cómo funciona</span>
-      <h2 class="h2">De la medida al presupuesto, en treinta segundos</h2>
+      <h2 class="h2">De la medida al presupuesto, en cuatro pasos</h2>
 
       <ul class="how__points">
         {steps.map((s) => (
           <li>
-            <span class="how__points-num mono">{s.n}</span>
-            <p><strong>{s.title}.</strong> {s.text}</p>
+            <span class="how__points-num">{s.n}</span>
+            <div>
+              <h3 class="how__step-title">{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -64,7 +72,7 @@ const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
 <style>
   .how__row {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: clamp(32px, 6vw, 64px);
     align-items: center;
   }
@@ -72,7 +80,7 @@ const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
   .how__points {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 12px;
     margin-top: 28px;
   }
 
@@ -82,15 +90,24 @@ const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
     gap: 14px;
   }
 
+  .how__points li {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+  }
+
+  .how__step-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
   .how__points p {
     color: var(--color-ink-soft);
     font-size: 15px;
     line-height: 1.5;
-  }
-
-  .how__points strong {
-    color: var(--color-ink);
-    font-weight: 600;
   }
 
   .how__points-num {
@@ -98,13 +115,14 @@ const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    background: var(--color-accent-tint);
-    color: var(--color-accent);
-    font-size: 12px;
-    margin-top: 2px;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 14px;
   }
 
   /* Marco tipo celular: la grabación es 9:16, no 16:9 */
@@ -141,7 +159,7 @@ const mp4Url = `${videoBase}/f_mp4,q_auto/${CLOUDINARY_VIDEO_ID}.mp4`;
 
   @media (max-width: 860px) {
     .how__row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .how__video {
       margin-top: 12px;
